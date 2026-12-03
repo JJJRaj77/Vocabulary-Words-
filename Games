@@ -1,0 +1,711 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocab Arcade</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 30px 15px;
+    background: linear-gradient(120deg, #075e68, #087e8b);
+}
+
+header h1 {
+    font-size: 38px;
+    margin: 0 0 8px;
+}
+
+header p { color: #d5f3f2; }
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px;
+    background: #172438;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    background: #087e8b;
+    color: white;
+}
+
+button:hover { background: #10a2ad; }
+
+nav button { background: #26364c; }
+nav button.active { background: #087e8b; }
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.panel {
+    background: #1b293d;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+h2 { color: #53d6d5; }
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 7px 0 15px;
+    border-radius: 8px;
+    border: 1px solid #506078;
+    background: #101827;
+    color: white;
+    font-size: 16px;
+}
+
+.word-list {
+    display: grid;
+    gap: 10px;
+}
+
+.word {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: #26364c;
+    border-radius: 9px;
+}
+
+.word button {
+    background: #a83e48;
+    padding: 8px 12px;
+}
+
+.game {
+    display: none;
+}
+
+.game.show { display: block; }
+
+.question {
+    background: #26364c;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 20px 0;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.answers button {
+    min-height: 65px;
+    background: #344963;
+}
+
+.answers button:hover {
+    background: #087e8b;
+}
+
+.feedback {
+    margin-top: 18px;
+    font-size: 18px;
+    font-weight: bold;
+    min-height: 28px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #26364c;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.primary {
+    background: #0b9999;
+    margin-top: 12px;
+}
+
+.secondary {
+    background: #465b76;
+    margin-top: 12px;
+}
+
+.small {
+    color: #aebed0;
+    font-size: 14px;
+}
+
+.hidden { display: none; }
+
+@media(max-width:600px) {
+    .answers { grid-template-columns: 1fr; }
+    header h1 { font-size: 30px; }
+    .container { padding: 12px; }
+    .word { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 Vocab Arcade</h1>
+    <p>Learn new words. Play games. Build your vocabulary.</p>
+</header>
+
+<nav>
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('words',this)">My Vocabulary</button>
+    <button onclick="showPage('fill',this)">Fill in the Blank</button>
+    <button onclick="showPage('dash',this)">Vocab Dash</button>
+    <button onclick="showPage('odd',this)">Odd One Out</button>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+
+<section id="home" class="game show">
+    <div class="panel">
+        <h2>Welcome to Vocab Arcade!</h2>
+        <p>
+            Turn studying into a game. Add your own vocabulary
+            words and definitions, then test yourself with three
+            different challenges.
+        </p>
+
+        <div class="stats">
+            <div>📚 Words: <span id="totalWords">0</span></div>
+            <div>⭐ Points: <span id="totalPoints">0</span></div>
+        </div>
+
+        <h2>Choose Your Game</h2>
+
+        <div class="word-list">
+            <button onclick="showPage('fill')">✏️ Fill in the Blank</button>
+            <button onclick="showPage('dash')">⏱️ Vocabulary Dash</button>
+            <button onclick="showPage('odd')">🔎 Odd One Out</button>
+            <button onclick="showPage('words')">➕ Add Vocabulary Words</button>
+        </div>
+    </div>
+</section>
+
+<!-- VOCABULARY MANAGER -->
+
+<section id="words" class="game">
+    <div class="panel">
+        <h2>📚 My Vocabulary</h2>
+        <p>Add your own words and definitions here.
+        They will automatically be used in all three games.</p>
+
+        <label>Vocabulary Word</label>
+        <input id="newWord" placeholder="Example: Benevolent">
+
+        <label>Definition</label>
+        <input id="newDefinition" placeholder="Example: Kind and generous">
+
+        <button class="primary" onclick="addWord()">Add Word +</button>
+
+        <p class="small">Your words are saved automatically in this browser.</p>
+    </div>
+
+    <div class="panel">
+        <h2>Your Word List</h2>
+        <div id="wordList" class="word-list"></div>
+    </div>
+</section>
+
+<!-- FILL IN THE BLANK -->
+
+<section id="fill" class="game">
+    <div class="panel">
+        <h2>✏️ Fill in the Blank</h2>
+        <p>Read the definition and type the vocabulary word that matches it.</p>
+
+        <div class="stats">
+            <div>⭐ Score: <span id="fillScore">0</span></div>
+            <div>Question: <span id="fillCount">0</span></div>
+        </div>
+
+        <div class="question" id="fillQuestion">
+            Press Start to begin!
+        </div>
+
+        <input id="fillAnswer" placeholder="Type your answer..."
+        onkeydown="if(event.key==='Enter')checkFill()">
+
+        <button class="primary" onclick="checkFill()">Submit Answer</button>
+        <button class="secondary" onclick="startFill()">New Game</button>
+
+        <div class="feedback" id="fillFeedback"></div>
+    </div>
+</section>
+
+<!-- VOCAB DASH -->
+
+<section id="dash" class="game">
+    <div class="panel">
+        <h2>⏱️ Vocabulary Dash</h2>
+        <p>You have 60 seconds. Answer as many questions as possible!</p>
+
+        <div class="stats">
+            <div>⏰ Time: <span id="timer">60</span>s</div>
+            <div>⭐ Score: <span id="dashScore">0</span></div>
+        </div>
+
+        <div class="question" id="dashQuestion">
+            Ready for the challenge?
+        </div>
+
+        <div id="dashAnswers" class="answers"></div>
+
+        <button class="primary" id="dashStart" onclick="startDash()">
+            Start 60-Second Challenge
+        </button>
+
+        <div class="feedback" id="dashFeedback"></div>
+    </div>
+</section>
+
+<!-- ODD ONE OUT -->
+
+<section id="odd" class="game">
+    <div class="panel">
+        <h2>🔎 Odd One Out</h2>
+        <p>
+            Three word-definition pairs are correct.
+            One is incorrect. Find the mismatched pair!
+        </p>
+
+        <div class="stats">
+            <div>⭐ Score: <span id="oddScore">0</span></div>
+            <div>Round: <span id="oddRound">0</span></div>
+        </div>
+
+        <div class="question" id="oddQuestion">
+            Press Start to find the odd one out!
+        </div>
+
+        <div id="oddAnswers" class="answers"></div>
+
+        <button class="primary" onclick="startOdd()">Start / New Round</button>
+
+        <div class="feedback" id="oddFeedback"></div>
+    </div>
+</section>
+
+</div>
+
+<script>
+
+// --------------------------------
+// VOCABULARY STORAGE
+// --------------------------------
+
+let words = JSON.parse(localStorage.getItem("vocabWords")) || [];
+
+let points = Number(localStorage.getItem("vocabPoints")) || 0;
+
+function saveData() {
+    localStorage.setItem("vocabWords", JSON.stringify(words));
+    localStorage.setItem("vocabPoints", points);
+    updateStats();
+}
+
+function updateStats() {
+    document.getElementById("totalWords").textContent = words.length;
+    document.getElementById("totalPoints").textContent = points;
+}
+
+function addWord() {
+    let word = document.getElementById("newWord").value.trim();
+    let definition = document.getElementById("newDefinition").value.trim();
+
+    if (!word || !definition) {
+        alert("Please enter both a word and its definition.");
+        return;
+    }
+
+    if (words.some(w => w.word.toLowerCase() === word.toLowerCase())) {
+        alert("That word is already in your vocabulary list.");
+        return;
+    }
+
+    words.push({word, definition});
+
+    document.getElementById("newWord").value = "";
+    document.getElementById("newDefinition").value = "";
+
+    saveData();
+    renderWords();
+}
+
+function deleteWord(index) {
+    words.splice(index, 1);
+    saveData();
+    renderWords();
+}
+
+function renderWords() {
+    let list = document.getElementById("wordList");
+
+    if (words.length === 0) {
+        list.innerHTML = "<p>No words yet. Add some above to start playing!</p>";
+        return;
+    }
+
+    list.innerHTML = "";
+
+    words.forEach((item, index) => {
+        let div = document.createElement("div");
+        div.className = "word";
+
+        let content = document.createElement("span");
+        content.textContent = item.word + " — " + item.definition;
+
+        let del = document.createElement("button");
+        del.textContent = "Delete";
+        del.onclick = () => deleteWord(index);
+
+        div.append(content, del);
+        list.appendChild(div);
+    });
+}
+
+// --------------------------------
+// NAVIGATION
+// --------------------------------
+
+function showPage(page, button) {
+    document.querySelectorAll(".game").forEach(section => {
+        section.classList.remove("show");
+    });
+
+    document.getElementById(page).classList.add("show");
+
+    document.querySelectorAll("nav button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button) button.classList.add("active");
+
+    if (page === "fill") startFill();
+    if (page === "odd") startOdd();
+}
+
+// --------------------------------
+// GENERAL GAME FUNCTIONS
+// --------------------------------
+
+function randomWords(count) {
+    let shuffled = [...words].sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, count);
+}
+
+function awardPoints(amount) {
+    points += amount;
+    saveData();
+}
+
+// --------------------------------
+// GAME 1: FILL IN THE BLANK
+// --------------------------------
+
+let fillCurrent = null;
+let fillScore = 0;
+let fillCount = 0;
+let fillAnswered = false;
+
+function startFill() {
+    if (words.length === 0) {
+        document.getElementById("fillQuestion").textContent =
+            "Add vocabulary words before playing!";
+        return;
+    }
+
+    fillScore = 0;
+    fillCount = 0;
+    fillAnswered = false;
+
+    document.getElementById("fillScore").textContent = 0;
+    document.getElementById("fillCount").textContent = 0;
+    document.getElementById("fillFeedback").textContent = "";
+
+    nextFill();
+}
+
+function nextFill() {
+    fillCurrent = words[Math.floor(Math.random() * words.length)];
+    fillAnswered = false;
+
+    document.getElementById("fillQuestion").textContent =
+        "Which vocabulary word matches this definition?\n\n" +
+        fillCurrent.definition;
+
+    document.getElementById("fillAnswer").value = "";
+    document.getElementById("fillFeedback").textContent = "";
+    document.getElementById("fillAnswer").disabled = false;
+}
+
+function checkFill() {
+    if (!fillCurrent || fillAnswered) return;
+
+    let answer = document.getElementById("fillAnswer").value.trim();
+
+    if (!answer) return;
+
+    fillAnswered = true;
+    fillCount++;
+
+    if (answer.toLowerCase() === fillCurrent.word.toLowerCase()) {
+        fillScore += 10;
+        awardPoints(10);
+        document.getElementById("fillFeedback").textContent =
+            "✅ Correct! +10 points!";
+    } else {
+        document.getElementById("fillFeedback").textContent =
+            "❌ Not quite! The answer was: " + fillCurrent.word;
+    }
+
+    document.getElementById("fillScore").textContent = fillScore;
+    document.getElementById("fillCount").textContent = fillCount;
+    document.getElementById("fillAnswer").disabled = true;
+
+    setTimeout(nextFill, 1300);
+}
+
+// --------------------------------
+// GAME 2: VOCAB DASH
+// --------------------------------
+
+let dashScore = 0;
+let timeLeft = 60;
+let dashTimer = null;
+let dashActive = false;
+let dashCurrent = null;
+
+function startDash() {
+    if (words.length < 2) {
+        alert("Add at least 2 vocabulary words first!");
+        return;
+    }
+
+    clearInterval(dashTimer);
+
+    dashScore = 0;
+    timeLeft = 60;
+    dashActive = true;
+
+    document.getElementById("dashScore").textContent = 0;
+    document.getElementById("timer").textContent = 60;
+    document.getElementById("dashStart").disabled = true;
+    document.getElementById("dashFeedback").textContent = "";
+
+    nextDash();
+
+    dashTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("timer").textContent = timeLeft;
+
+        if (timeLeft <= 0) endDash();
+    }, 1000);
+}
+
+function nextDash() {
+    if (!dashActive) return;
+
+    dashCurrent = words[Math.floor(Math.random() * words.length)];
+
+    let options = [dashCurrent];
+
+    while (options.length < Math.min(4, words.length)) {
+        let candidate = words[Math.floor(Math.random() * words.length)];
+
+        if (!options.some(w => w.word === candidate.word)) {
+            options.push(candidate);
+        }
+    }
+
+    options.sort(() => Math.random() - 0.5);
+
+    document.getElementById("dashQuestion").textContent =
+        "What does \"" + dashCurrent.word + "\" mean?";
+
+    let answers = document.getElementById("dashAnswers");
+    answers.innerHTML = "";
+
+    options.forEach(option => {
+        let button = document.createElement("button");
+        button.textContent = option.definition;
+
+        button.onclick = () => {
+            if (!dashActive) return;
+
+            if (option.word === dashCurrent.word) {
+                dashScore += 10;
+                awardPoints(10);
+                document.getElementById("dashFeedback").textContent =
+                    "✅ Correct! +10 points!";
+            } else {
+                document.getElementById("dashFeedback").textContent =
+                    "❌ Incorrect! Keep going!";
+            }
+
+            document.getElementById("dashScore").textContent = dashScore;
+
+            document.querySelectorAll("#dashAnswers button").forEach(b => {
+                b.disabled = true;
+            });
+
+            setTimeout(nextDash, 400);
+        };
+
+        answers.appendChild(button);
+    });
+}
+
+function endDash() {
+    clearInterval(dashTimer);
+    dashActive = false;
+
+    document.getElementById("dashQuestion").textContent =
+        "⏰ Time's up! Your final score: " + dashScore;
+
+    document.getElementById("dashAnswers").innerHTML = "";
+    document.getElementById("dashFeedback").textContent =
+        "Great job! Try again to beat your score.";
+
+    document.getElementById("dashStart").disabled = false;
+}
+
+// --------------------------------
+// GAME 3: ODD ONE OUT
+// --------------------------------
+
+let oddScore = 0;
+let oddRound = 0;
+let oddCurrent = null;
+let oddAnswered = false;
+
+function startOdd() {
+    if (words.length < 4) {
+        document.getElementById("oddQuestion").textContent =
+            "Add at least 4 vocabulary words to play Odd One Out!";
+        document.getElementById("oddAnswers").innerHTML = "";
+        return;
+    }
+
+    oddScore = 0;
+    oddRound = 0;
+
+    document.getElementById("oddScore").textContent = 0;
+    document.getElementById("oddRound").textContent = 0;
+    document.getElementById("oddFeedback").textContent = "";
+
+    nextOdd();
+}
+
+function nextOdd() {
+    let selected = randomWords(4);
+
+    let badIndex = Math.floor(Math.random() * 4);
+
+    let options = selected.map((item, index) => {
+        return {
+            word: item.word,
+            definition: selected[index].definition,
+            wrong: index === badIndex
+        };
+    });
+
+    // Replace one definition with another word's definition.
+    options[badIndex].definition =
+        selected[(badIndex + 1) % 4].definition;
+
+    options.sort(() => Math.random() - 0.5);
+
+    oddCurrent = options.findIndex(item => item.wrong);
+    oddAnswered = false;
+
+    document.getElementById("oddQuestion").textContent =
+        "Which word-definition pair is incorrect?";
+
+    document.getElementById("oddFeedback").textContent = "";
+
+    let answers = document.getElementById("oddAnswers");
+    answers.innerHTML = "";
+
+    options.forEach((option, index) => {
+        let button = document.createElement("button");
+
+        button.textContent = option.word + "\n\n" + option.definition;
+        button.style.whiteSpace = "pre-line";
+
+        button.onclick = () => {
+            if (oddAnswered) return;
+
+            oddAnswered = true;
+            oddRound++;
+
+            if (index === oddCurrent) {
+                oddScore += 10;
+                awardPoints(10);
+                document.getElementById("oddFeedback").textContent =
+                    "✅ Correct! You found the mismatch! +10 points!";
+            } else {
+                document.getElementById("oddFeedback").textContent =
+                    "❌ Incorrect! The mismatched pair was " +
+                    options[oddCurrent].word + ".";
+            }
+
+            document.getElementById("oddScore").textContent = oddScore;
+            document.getElementById("oddRound").textContent = oddRound;
+
+            setTimeout(nextOdd, 1700);
+        };
+
+        answers.appendChild(button);
+    });
+}
+
+// --------------------------------
+// INITIALIZE WEBSITE
+// --------------------------------
+
+renderWords();
+updateStats();
+
+</script>
+
+</body>
+</html>
+
