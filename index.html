@@ -4,20 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vocab Arcade</title>
+<title>Vocab Arcade | Learn Through Play</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
 :root {
     --bg:#0b1020;
-    --panel:#151e35;
-    --panel2:#1d2945;
+    --panel:#151d32;
+    --panel2:#1c2842;
+    --purple:#9271ff;
     --cyan:#45e0dc;
-    --purple:#9875ff;
-    --pink:#ff70ae;
-    --green:#51e2a2;
-    --text:#f4f5ff;
-    --muted:#9ba9c4;
-    --border:#2b3a5b;
+    --pink:#ff65aa;
+    --yellow:#ffd166;
+    --text:#f4f4ff;
+    --muted:#9da9c4;
+    --green:#53dfa4;
+    --red:#ff7085;
 }
 
 * {box-sizing:border-box}
@@ -25,15 +28,15 @@
 body {
     margin:0;
     background:
-        radial-gradient(ellipse at 10% 0%,#252052 0%,transparent 38%),
-        radial-gradient(ellipse at 90% 80%,#123b4c 0%,transparent 40%),
-        var(--bg);
+      radial-gradient(ellipse at 15% 5%,#25204d 0%,transparent 38%),
+      radial-gradient(ellipse at 90% 75%,#102d42 0%,transparent 35%),
+      var(--bg);
     color:var(--text);
-    font-family:Arial,Helvetica,sans-serif;
+    font-family:'Nunito',sans-serif;
     min-height:100vh;
 }
 
-button,input,textarea,select {font:inherit}
+button,input,select {font:inherit}
 button {cursor:pointer}
 
 .app {
@@ -44,8 +47,8 @@ button {cursor:pointer}
 .sidebar {
     width:245px;
     flex-shrink:0;
-    background:rgba(12,18,35,.96);
-    border-right:1px solid var(--border);
+    background:rgba(12,17,34,.92);
+    border-right:1px solid #28334e;
     padding:25px 17px;
     display:flex;
     flex-direction:column;
@@ -53,67 +56,69 @@ button {cursor:pointer}
 }
 
 .logo {
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:8px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-1px;
+    padding:5px;
 }
+
+.logo span {color:var(--cyan)}
 
 .logo-icon {
-    width:43px;
-    height:43px;
-    border-radius:13px;
-    display:grid;
-    place-items:center;
-    font-size:24px;
-    background:linear-gradient(135deg,var(--purple),var(--cyan));
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,var(--purple),var(--pink));
+    border-radius:12px;
+    width:39px;
+    height:39px;
+    margin-right:7px;
 }
 
-.logo h2 {margin:0;font-size:21px}
-.logo small {color:var(--muted)}
-
 .nav-label {
-    color:#7584a5;
+    color:#71809f;
     font-size:11px;
-    font-weight:bold;
+    font-weight:900;
     letter-spacing:2px;
-    margin:10px 10px;
+    margin:8px 9px;
 }
 
 .nav-btn {
     width:100%;
-    padding:13px;
-    margin:3px 0;
-    border:0;
-    border-radius:11px;
-    background:transparent;
-    color:var(--muted);
     text-align:left;
-    font-weight:bold;
+    border:0;
+    color:var(--muted);
+    background:transparent;
+    padding:13px 14px;
+    border-radius:11px;
+    font-weight:800;
+    margin-bottom:5px;
     transition:.2s;
 }
 
 .nav-btn:hover,.nav-btn.active {
-    background:linear-gradient(100deg,#33315e,#173e51);
+    background:linear-gradient(100deg,#40336d,#253a5a);
     color:white;
 }
 
-.nav-btn.active {border-left:3px solid var(--cyan)}
+.nav-btn.active {
+    box-shadow:inset 3px 0 var(--cyan);
+}
 
 .sidebar-bottom {
     margin-top:auto;
+    background:#1b2840;
+    border-radius:14px;
     padding:15px;
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:13px;
+    font-size:13px;
+    color:var(--muted);
 }
-
-.sidebar-bottom p {color:var(--muted);font-size:12px}
 
 .main {
     flex:1;
     min-width:0;
-    padding:30px;
+    padding:30px 38px;
     max-width:1500px;
     margin:auto;
     width:100%;
@@ -121,345 +126,340 @@ button {cursor:pointer}
 
 .topbar {
     display:flex;
-    justify-content:space-between;
     align-items:center;
+    justify-content:space-between;
     gap:15px;
-    margin-bottom:30px;
     flex-wrap:wrap;
+    margin-bottom:30px;
 }
 
-.topbar h1 {margin:0;font-size:27px}
-.topbar p {margin:6px 0;color:var(--muted)}
+.topbar small {color:var(--muted)}
 
-.xp-pill {
-    padding:12px 17px;
-    border:1px solid #66539b;
-    background:#28234d;
+.topbar h2 {
+    margin:3px 0;
+    font-size:25px;
+    font-family:'Space Grotesk',sans-serif;
+}
+
+.pill {
+    padding:9px 15px;
     border-radius:30px;
-    font-weight:bold;
-    color:#e4d7ff;
+    background:#222d49;
+    color:var(--cyan);
+    font-weight:800;
+    font-size:13px;
 }
 
-.page {display:none}
-.page.active {display:block;animation:fade .3s ease}
+.page {display:none;animation:appear .35s ease}
+.page.active {display:block}
 
-@keyframes fade {
-    from {opacity:0;transform:translateY(7px)}
+@keyframes appear {
+    from {opacity:0;transform:translateY(10px)}
     to {opacity:1;transform:translateY(0)}
 }
 
 .hero {
-    padding:38px;
+    padding:35px;
     border-radius:22px;
-    background:linear-gradient(120deg,#302c64,#174b62);
-    border:1px solid #5b65a0;
+    background:linear-gradient(115deg,#45317f,#263d71 65%,#14516a);
     position:relative;
     overflow:hidden;
     margin-bottom:25px;
+    border:1px solid #6554a6;
 }
 
 .hero:after {
-    content:"🎮";
+    content:'✦';
     position:absolute;
     right:45px;
-    top:20px;
-    font-size:110px;
-    opacity:.18;
-    transform:rotate(-15deg);
+    top:10px;
+    font-size:150px;
+    color:#ffffff12;
 }
 
-.hero h1 {font-size:clamp(28px,4vw,43px);margin:0 0 12px}
-.hero p {color:#d2d7f0;max-width:570px;line-height:1.6}
-
-.hero .btn {margin-top:12px}
-
-.section-heading {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-    margin:30px 0 16px;
-    flex-wrap:wrap;
+.hero h1 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(28px,4vw,43px);
+    margin:0 0 10px;
 }
 
-.section-heading h2 {margin:0;font-size:21px}
+.hero p {color:#d8d7f8;max-width:550px}
 
-.muted {color:var(--muted)}
-.small {font-size:13px}
+.hero button {margin-top:15px}
 
-.grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-    gap:17px;
-}
-
-.card {
-    background:linear-gradient(145deg,var(--panel),#111a30);
-    border:1px solid var(--border);
-    border-radius:17px;
-    padding:21px;
+.btn {
+    border:0;
+    border-radius:10px;
+    padding:12px 19px;
+    background:linear-gradient(110deg,var(--purple),#6c8cff);
+    color:white;
+    font-weight:900;
     transition:.2s;
 }
 
-.card:hover {
-    transform:translateY(-4px);
-    border-color:#6474b2;
+.btn:hover {transform:translateY(-2px);filter:brightness(1.13)}
+
+.btn-cyan {background:linear-gradient(110deg,#13a9b7,#43dfcf)}
+.btn-pink {background:linear-gradient(110deg,#e34d9c,#a45bff)}
+.btn-red {background:#a83d58}
+.btn-gray {background:#34415e}
+.btn-small {padding:7px 11px;font-size:12px}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin:20px 0 30px;
 }
 
-.stat-card .stat-icon {font-size:27px}
-.stat-card h2 {font-size:29px;margin:12px 0 4px}
-.stat-card p {margin:0;color:var(--muted);font-size:13px}
+.stat {
+    padding:20px;
+    background:var(--panel);
+    border:1px solid #293653;
+    border-radius:15px;
+}
+
+.stat .number {
+    font-size:27px;
+    font-weight:900;
+    font-family:'Space Grotesk',sans-serif;
+}
+
+.stat small {color:var(--muted)}
+
+.section-title {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:23px;
+    margin:25px 0 15px;
+}
+
+.cards {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+}
 
 .game-card {
+    padding:22px;
+    background:var(--panel);
+    border:1px solid #2b3856;
+    border-radius:17px;
+    transition:.25s;
     cursor:pointer;
-    min-height:200px;
-    display:flex;
-    flex-direction:column;
+}
+
+.game-card:hover {
+    transform:translateY(-6px);
+    border-color:var(--purple);
+    box-shadow:0 12px 35px #0005;
 }
 
 .game-icon {
     font-size:36px;
-    margin-bottom:13px;
+    margin-bottom:12px;
 }
 
-.game-card h3 {margin:0 0 9px}
-.game-card p {color:var(--muted);font-size:13px;line-height:1.5;flex:1}
+.game-card h3 {margin:5px 0 8px;font-size:19px}
+.game-card p {color:var(--muted);font-size:14px;min-height:42px}
 
-.game-card .play-label {
-    color:var(--cyan);
-    font-size:13px;
-    font-weight:bold;
+.tag {
+    display:inline-block;
+    font-size:11px;
+    font-weight:900;
+    padding:5px 9px;
+    border-radius:20px;
+    background:#352e60;
+    color:#c4b5ff;
 }
 
-.btn {
-    background:linear-gradient(110deg,#8970ff,#5969e8);
-    color:white;
-    border:0;
-    border-radius:10px;
-    padding:12px 18px;
-    font-weight:bold;
-    transition:.2s;
+.panel {
+    background:var(--panel);
+    border:1px solid #293653;
+    border-radius:17px;
+    padding:23px;
+    margin-bottom:20px;
 }
 
-.btn:hover {filter:brightness(1.15);transform:translateY(-1px)}
-
-.btn-cyan {background:linear-gradient(110deg,#1d9eae,#37c9bb)}
-.btn-pink {background:linear-gradient(110deg,#e34d91,#a44ee0)}
-.btn-green {background:linear-gradient(110deg,#168b69,#42c997)}
-.btn-gray {background:#35425e}
-.btn-danger {background:#a63d5c}
-.btn-small {padding:8px 12px;font-size:12px}
-
-input,textarea,select {
-    width:100%;
-    background:#0c1428;
-    border:1px solid #354668;
-    border-radius:9px;
-    padding:12px;
-    color:white;
-    outline:none;
-}
-
-input:focus,textarea:focus,select:focus {border-color:var(--cyan)}
-textarea {min-height:90px;resize:vertical}
+.panel h3 {margin-top:0}
 
 label {
     display:block;
     font-size:13px;
-    font-weight:bold;
-    margin-bottom:8px;
+    font-weight:800;
+    color:#b6c2dc;
+    margin:12px 0 6px;
 }
 
-.field {margin:15px 0}
+input,select {
+    width:100%;
+    padding:12px 14px;
+    background:#0c1428;
+    color:white;
+    border:1px solid #384665;
+    border-radius:9px;
+    outline:none;
+}
 
-.toolbar {
+input:focus,select:focus {border-color:var(--cyan)}
+
+.row {
     display:flex;
-    flex-wrap:wrap;
     gap:10px;
-    margin:15px 0;
-}
-
-.word-row {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    padding:15px;
-    background:#101a30;
-    border:1px solid var(--border);
-    border-radius:11px;
-    margin:9px 0;
-}
-
-.word-row strong {color:var(--cyan)}
-.word-row p {margin:5px 0 0;color:var(--muted);font-size:13px}
-.word-actions {display:flex;gap:6px;flex-shrink:0}
-
-.list-item {
-    padding:18px;
-    border:1px solid var(--border);
-    border-radius:13px;
-    background:var(--panel);
-    cursor:pointer;
-}
-
-.list-item.selected {border:2px solid var(--cyan)}
-.list-item h3 {margin:0 0 8px}
-
-.panel {
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:18px;
-    padding:25px;
-}
-
-.game-area {
-    max-width:760px;
-    margin:10px auto;
-}
-
-.game-top {
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
     align-items:center;
     flex-wrap:wrap;
-    margin-bottom:20px;
+}
+
+.row > * {flex:1}
+
+.list-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:14px;
+}
+
+.list-card {
+    background:#202c46;
+    border:1px solid #354463;
+    border-radius:13px;
+    padding:17px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.list-card:hover {border-color:var(--cyan)}
+.list-card.selected {border:2px solid var(--cyan);background:#183448}
+
+.list-card h3 {margin:0 0 7px}
+.list-card p {color:var(--muted);font-size:13px}
+
+.word-item {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:13px;
+    background:#202c46;
+    border-radius:10px;
+    margin:8px 0;
+}
+
+.word-item strong {color:var(--cyan)}
+.word-item small {color:var(--muted);display:block}
+
+.word-actions {display:flex;gap:6px}
+
+.game-box {
+    max-width:750px;
+    margin:20px auto;
+    text-align:center;
+}
+
+.game-box .panel {padding:30px}
+
+.game-box h2 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:28px;
+}
+
+.question {
+    background:linear-gradient(120deg,#29325b,#203c58);
+    border:1px solid #52618c;
+    border-radius:15px;
+    padding:30px 20px;
+    margin:23px 0;
+    font-size:21px;
+    font-weight:800;
+    line-height:1.5;
 }
 
 .game-stats {
     display:flex;
-    gap:10px;
+    justify-content:center;
+    gap:12px;
     flex-wrap:wrap;
 }
 
 .game-stat {
-    background:#253252;
-    padding:10px 15px;
-    border-radius:10px;
-    font-weight:bold;
-}
-
-.question {
-    background:#101a30;
-    border:1px solid var(--border);
-    border-radius:15px;
-    padding:28px 20px;
-    margin:20px 0;
-    text-align:center;
-    font-size:20px;
-    line-height:1.5;
-    white-space:pre-line;
+    background:#222f4c;
+    border-radius:9px;
+    padding:10px 17px;
+    font-weight:900;
 }
 
 .answers {
     display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-columns:1fr 1fr;
     gap:12px;
+    margin:18px 0;
 }
 
 .answer-btn {
-    background:#243251;
-    border:1px solid #44567d;
+    background:#293752;
+    border:2px solid #384866;
     color:white;
-    border-radius:12px;
     padding:17px 12px;
-    min-height:60px;
-    transition:.2s;
-    overflow-wrap:anywhere;
+    border-radius:11px;
+    font-weight:800;
+    min-height:65px;
+    transition:.15s;
+    white-space:normal;
 }
 
 .answer-btn:hover:not(:disabled) {
-    background:#354a72;
-    border-color:var(--cyan);
+    background:#424078;
+    border-color:var(--purple);
+    transform:scale(1.02);
 }
 
-.answer-btn.correct {background:#155a48;border-color:var(--green)}
-.answer-btn.wrong {background:#71304a;border-color:var(--pink)}
-.answer-btn:disabled {cursor:default;opacity:.8}
+.answer-btn:disabled {cursor:default;opacity:.9}
+
+.answer-btn.correct {background:#155b4c;border-color:var(--green)}
+.answer-btn.wrong {background:#642d48;border-color:var(--red)}
 
 .feedback {
-    min-height:30px;
-    text-align:center;
-    font-weight:bold;
-    margin:15px 0;
+    min-height:35px;
+    margin:15px;
+    font-size:18px;
+    font-weight:900;
 }
 
 .progress {
-    width:100%;
     height:9px;
-    background:#303d5c;
-    border-radius:20px;
+    background:#27334d;
+    border-radius:10px;
     overflow:hidden;
     margin:15px 0;
 }
 
 .progress div {
     height:100%;
+    width:100%;
     background:linear-gradient(90deg,var(--cyan),var(--purple));
-    width:0%;
     transition:width .3s;
 }
 
-.game-controls {
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-top:20px;
-}
-
-.tag {
-    display:inline-block;
-    color:var(--cyan);
-    font-size:11px;
-    font-weight:bold;
-    letter-spacing:1.5px;
-}
-
-.memory-grid {
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:10px;
-}
-
-.memory-tile {
-    min-height:115px;
-    background:linear-gradient(135deg,#34316c,#21485d);
-    border:2px solid #5965a2;
-    border-radius:12px;
-    color:white;
-    font-weight:bold;
-    padding:10px;
-    overflow-wrap:anywhere;
-    font-size:13px;
-}
-
-.memory-tile.revealed {background:#22566b;border-color:var(--cyan)}
-.memory-tile.matched {background:#155b4c;border-color:var(--green)}
-.memory-tile:disabled {opacity:1;cursor:default}
-
 .empty {
-    text-align:center;
-    padding:40px 15px;
     color:var(--muted);
-    background:var(--panel);
-    border:1px dashed #465477;
-    border-radius:15px;
+    text-align:center;
+    padding:30px;
+    border:1px dashed #475574;
+    border-radius:12px;
 }
 
+.muted {color:var(--muted)}
 .hidden {display:none!important}
 
 footer {
-    color:#657493;
-    font-size:12px;
+    color:#71809f;
     text-align:center;
-    margin:45px 0 15px;
+    font-size:12px;
+    padding:30px;
 }
 
 @media(max-width:850px) {
     .sidebar {width:190px}
-    .main {padding:20px}
+    .main {padding:22px}
+    .cards {grid-template-columns:1fr 1fr}
 }
 
 @media(max-width:650px) {
@@ -467,29 +467,30 @@ footer {
     .sidebar {
         width:100%;
         padding:12px;
-        gap:8px;
         border-right:0;
-        border-bottom:1px solid var(--border);
+        border-bottom:1px solid #28334e;
+        gap:10px;
     }
-    .logo {padding:4px}
-    .sidebar nav {
+    .sidebar-bottom {display:none}
+    .nav-label {display:none}
+    .nav-area {
         display:flex;
         overflow-x:auto;
         gap:5px;
     }
-    .nav-label,.sidebar-bottom {display:none}
     .nav-btn {
         white-space:nowrap;
         width:auto;
-        padding:10px 12px;
+        margin:0;
+        padding:10px;
         font-size:12px;
     }
     .main {padding:16px}
-    .hero {padding:25px}
-    .hero:after {right:10px;font-size:65px}
+    .stats {grid-template-columns:1fr 1fr}
+    .cards {grid-template-columns:1fr}
+    .hero {padding:23px}
     .answers {grid-template-columns:1fr}
-    .memory-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-    .word-row {align-items:flex-start}
+    .game-box .panel {padding:18px}
 }
 </style>
 </head>
@@ -498,1538 +499,1057 @@ footer {
 <div class="app">
 
 <aside class="sidebar">
-
     <div class="logo">
-        <div class="logo-icon">🎮</div>
-        <div>
-            <h2>Vocab Arcade</h2>
-            <small>Learn. Play. Level up.</small>
+        <span class="logo-icon">🎮</span> Vocab<span>Arcade</span>
+    </div>
+
+    <div>
+        <div class="nav-label">MAIN MENU</div>
+        <div class="nav-area">
+            <button class="nav-btn active" onclick="navigate('home',this)">🏠 Home</button>
+            <button class="nav-btn" onclick="navigate('library',this)">📚 Vocabulary Library</button>
+            <button class="nav-btn" onclick="navigate('games',this)">🎯 All Games</button>
+            <button class="nav-btn" onclick="navigate('progress',this)">🏆 My Progress</button>
         </div>
     </div>
 
-    <nav>
-        <div class="nav-label">MAIN MENU</div>
-        <button class="nav-btn active" onclick="navigate('home')">🏠 Dashboard</button>
-        <button class="nav-btn" onclick="navigate('library')">📚 Vocabulary Library</button>
-        <button class="nav-btn" onclick="navigate('games')">🎮 Games Arcade</button>
-
-        <div class="nav-label">YOUR PROGRESS</div>
-        <button class="nav-btn" onclick="navigate('stats')">🏆 Statistics</button>
-    </nav>
-
     <div class="sidebar-bottom">
-        <strong>🚀 Keep learning!</strong>
-        <p>Every word you learn brings you closer to your next level.</p>
-        <div class="progress"><div id="sideProgress"></div></div>
-        <small id="sideLevel">Level 1</small>
+        <div style="font-size:23px">✨</div>
+        <strong>Keep Learning!</strong>
+        <p>Every word you learn is another step forward.</p>
     </div>
-
 </aside>
 
 <main class="main">
 
-<header class="topbar">
+<div class="topbar">
     <div>
-        <h1 id="pageTitle">Dashboard</h1>
-        <p id="pageSubtitle">Welcome to your vocabulary arcade!</p>
+        <small>YOUR PERSONAL LEARNING ARCADE</small>
+        <h2 id="pageTitle">Welcome to Vocab Arcade</h2>
     </div>
-    <div class="xp-pill">⭐ <span id="topXP">0</span> XP</div>
-</header>
+    <div class="pill">⭐ <span id="topXP">0</span> XP</div>
+</div>
 
-
-<!-- DASHBOARD -->
+<!-- HOME -->
 
 <section id="home" class="page active">
 
     <div class="hero">
-        <span class="tag">WELCOME TO VOCAB ARCADE</span>
-        <h1>Make learning<br>your new favorite game.</h1>
-        <p>Build your vocabulary, challenge yourself with different games, collect XP, and become a vocabulary champion.</p>
-        <button class="btn btn-cyan" onclick="navigate('games')">Explore Games →</button>
+        <h1>Level Up Your Vocabulary! 🚀</h1>
+        <p>
+            Forget boring flashcards. Build your vocabulary,
+            challenge yourself, and turn learning into a game.
+        </p>
+        <button class="btn btn-cyan" onclick="navigate('library')">
+            Build Your Word Library →
+        </button>
     </div>
 
-    <div class="grid">
-        <div class="card stat-card">
-            <div class="stat-icon">⭐</div>
-            <h2 id="homeXP">0</h2>
-            <p>Total Experience Points</p>
+    <div class="stats">
+        <div class="stat">
+            <div class="number" id="homeWords">0</div>
+            <small>Words in active list</small>
         </div>
-        <div class="card stat-card">
-            <div class="stat-icon">📚</div>
-            <h2 id="homeWords">0</h2>
-            <p>Words in Active List</p>
+        <div class="stat">
+            <div class="number" id="homeLists">0</div>
+            <small>Vocabulary lists</small>
         </div>
-        <div class="card stat-card">
-            <div class="stat-icon">🎮</div>
-            <h2 id="homeGames">0</h2>
-            <p>Games Played</p>
+        <div class="stat">
+            <div class="number" id="homeXP">0</div>
+            <small>Total XP earned</small>
         </div>
-        <div class="card stat-card">
-            <div class="stat-icon">🔥</div>
-            <h2 id="homeStreak">0</h2>
-            <p>Best Answer Streak</p>
-        </div>
-    </div>
-
-    <div class="section-heading">
-        <h2>⚡ Jump Back In</h2>
-        <button class="btn btn-small btn-gray" onclick="navigate('library')">Manage Vocabulary</button>
-    </div>
-
-    <div class="grid">
-        <div class="card">
-            <h3>📖 Your Active List</h3>
-            <h2 id="activeListName">My Vocabulary</h2>
-            <p class="muted" id="activeListCount">0 words available</p>
-            <button class="btn btn-small btn-cyan" onclick="navigate('library')">Open Library</button>
-        </div>
-        <div class="card">
-            <h3>🎯 Daily Practice</h3>
-            <p class="muted">Practice with any of your vocabulary games to build your skills.</p>
-            <button class="btn btn-small" onclick="navigate('games')">Play Now</button>
+        <div class="stat">
+            <div class="number" id="homeGames">0</div>
+            <small>Games completed</small>
         </div>
     </div>
 
-    <div class="section-heading"><h2>🔥 Featured Games</h2></div>
-    <div class="grid" id="featuredGames"></div>
+    <h2 class="section-title">🔥 Choose Your Challenge</h2>
 
+    <div class="cards">
+        <div class="game-card" onclick="startFill()">
+            <div class="game-icon">✏️</div>
+            <span class="tag">WORD RECALL</span>
+            <h3>Fill in the Blank</h3>
+            <p>Read a definition and remember the vocabulary word.</p>
+            <button class="btn btn-small">Play Now →</button>
+        </div>
+
+        <div class="game-card" onclick="startDash()">
+            <div class="game-icon">⚡</div>
+            <span class="tag">60 SECOND CHALLENGE</span>
+            <h3>Vocabulary Dash</h3>
+            <p>Race against the clock and answer as many questions as possible.</p>
+            <button class="btn btn-pink btn-small">Play Now →</button>
+        </div>
+
+        <div class="game-card" onclick="startOdd()">
+            <div class="game-icon">🔍</div>
+            <span class="tag">BRAIN CHALLENGE</span>
+            <h3>Odd One Out</h3>
+            <p>Find the word that has been matched with the wrong definition.</p>
+            <button class="btn btn-cyan btn-small">Play Now →</button>
+        </div>
+    </div>
+
+    <h2 class="section-title">📚 Currently Studying</h2>
+    <div class="panel">
+        <div class="row">
+            <div>
+                <h3 id="activeListName">My Vocabulary</h3>
+                <p class="muted" id="activeListInfo">Your active vocabulary list.</p>
+            </div>
+            <button class="btn btn-small" onclick="navigate('library')">Manage Lists</button>
+        </div>
+    </div>
 </section>
 
-
-<!-- VOCABULARY LIBRARY -->
+<!-- LIBRARY -->
 
 <section id="library" class="page">
 
-    <div class="hero">
-        <span class="tag">YOUR PERSONAL WORD BANK</span>
-        <h1>Vocabulary Library 📚</h1>
-        <p>Create separate vocabulary lists for different classes, subjects, languages, or exams. Your lists will stay saved on this browser.</p>
-    </div>
-
-    <div class="section-heading">
-        <h2>Your Lists</h2>
-        <button class="btn btn-cyan" onclick="createList()">+ New List</button>
-    </div>
-
-    <div class="grid" id="listsGrid"></div>
-
-    <div class="section-heading">
-        <h2 id="libraryHeading">Manage Words</h2>
-    </div>
-
     <div class="panel">
-        <p class="muted small">Add vocabulary words and their definitions to the currently selected list.</p>
+        <h2>📚 Your Vocabulary Library</h2>
+        <p class="muted">
+            Create separate vocabulary collections for different subjects,
+            classes, books, or languages.
+        </p>
 
-        <div class="field">
-            <label for="wordInput">Vocabulary Word</label>
-            <input id="wordInput" placeholder="Enter a vocabulary word...">
+        <div class="row">
+            <input id="listName" placeholder="New list name (e.g. AP Environmental Science)">
+            <button class="btn btn-cyan" onclick="createList()">+ Create List</button>
         </div>
-
-        <div class="field">
-            <label for="definitionInput">Definition</label>
-            <textarea id="definitionInput" placeholder="Enter the meaning or definition..."></textarea>
-        </div>
-
-        <div class="toolbar">
-            <button class="btn btn-cyan" id="addWordBtn" onclick="addWord()">+ Add Word</button>
-            <button class="btn btn-gray" onclick="cancelEdit()">Clear</button>
-        </div>
-
-        <div class="toolbar">
-            <button class="btn btn-small btn-gray" onclick="exportList()">⬇ Export List</button>
-            <button class="btn btn-small btn-gray" onclick="document.getElementById('importFile').click()">⬆ Import List</button>
-            <input type="file" id="importFile" accept=".json,.csv,.txt" style="display:none" onchange="importList(event)">
-        </div>
-
-        <div class="section-heading">
-            <h2>Saved Vocabulary</h2>
-            <span class="muted small" id="wordCount">0 words</span>
-        </div>
-
-        <div id="wordsContainer"></div>
     </div>
 
-</section>
+    <h2 class="section-title">Your Collections</h2>
+    <div id="listsContainer" class="list-grid"></div>
 
+    <div id="listEditor" class="panel hidden">
+        <div class="row">
+            <div>
+                <h2 id="editorTitle">Vocabulary List</h2>
+                <p class="muted" id="editorCount">0 words</p>
+            </div>
+            <button class="btn btn-gray btn-small" onclick="closeEditor()">Close</button>
+        </div>
+
+        <div class="row">
+            <button class="btn btn-cyan btn-small" onclick="setActiveList(editingListId)">
+                Make Active List
+            </button>
+            <button class="btn btn-small btn-gray" onclick="renameList()">Rename List</button>
+            <button class="btn btn-red btn-small" onclick="deleteList()">Delete List</button>
+        </div>
+
+        <hr style="border-color:#34415e;margin:22px 0">
+
+        <h3>➕ Add New Vocabulary</h3>
+
+        <label>Vocabulary Word</label>
+        <input id="wordInput" placeholder="Enter a word">
+
+        <label>Definition</label>
+        <input id="definitionInput" placeholder="Enter its definition">
+
+        <div class="row">
+            <button class="btn btn-cyan" onclick="addWord()">Save Word +</button>
+            <button class="btn btn-gray" onclick="exportList()">Export This List ↓</button>
+        </div>
+
+        <h3 class="section-title">Your Words</h3>
+        <div id="editorWords"></div>
+
+        <div style="margin-top:20px">
+            <label>Import vocabulary from a text file (.txt)</label>
+            <input type="file" id="importFile" accept=".txt,.csv">
+            <p class="muted" style="font-size:12px">
+                Format: word,definition — one word per line.
+            </p>
+            <button class="btn btn-gray btn-small" onclick="importList()">Import Words</button>
+        </div>
+    </div>
+</section>
 
 <!-- GAMES MENU -->
 
 <section id="games" class="page">
-
-    <div class="hero">
-        <span class="tag">THE ARCADE</span>
-        <h1>Choose Your Challenge 🎮</h1>
-        <p>Eight different ways to master your vocabulary. Each game uses the words from your currently selected vocabulary list.</p>
-        <button class="btn btn-cyan" onclick="navigate('library')">Change Vocabulary List</button>
-        <p class="small" id="gameListLabel"></p>
+    <h2 class="section-title">🎯 The Game Room</h2>
+    <p class="muted">Choose a game and put your vocabulary knowledge to the test.</p>
+    <div class="cards">
+        <div class="game-card" onclick="startFill()">
+            <div class="game-icon">✏️</div>
+            <h3>Fill in the Blank</h3>
+            <p>Type the correct vocabulary word based on its definition.</p>
+            <button class="btn btn-small">Play →</button>
+        </div>
+        <div class="game-card" onclick="startDash()">
+            <div class="game-icon">⏱️</div>
+            <h3>Vocabulary Dash</h3>
+            <p>Beat the 60-second timer.</p>
+            <button class="btn btn-pink btn-small">Play →</button>
+        </div>
+        <div class="game-card" onclick="startOdd()">
+            <div class="game-icon">🧠</div>
+            <h3>Odd One Out</h3>
+            <p>Identify incorrect word-definition pairs.</p>
+            <button class="btn btn-cyan btn-small">Play →</button>
+        </div>
     </div>
-
-    <div class="grid" id="allGames"></div>
-
 </section>
 
+<!-- FILL GAME -->
 
-<!-- GAME SCREEN -->
+<section id="fill" class="page">
+    <div class="game-box">
+        <div class="panel">
+            <span class="tag">✏️ WORD RECALL</span>
+            <h2>Fill in the Blank</h2>
+            <p class="muted">Which vocabulary word matches the definition?</p>
 
-<section id="play" class="page">
-    <div class="game-area">
-        <div class="game-top">
-            <button class="btn btn-gray btn-small" onclick="leaveGame()">← Back to Games</button>
             <div class="game-stats">
-                <div class="game-stat">⭐ <span id="gameScore">0</span></div>
-                <div class="game-stat" id="gameRound">Round 1</div>
+                <div class="game-stat">⭐ <span id="fillScore">0</span></div>
+                <div class="game-stat">🔥 <span id="fillStreak">0</span> streak</div>
+                <div class="game-stat"># <span id="fillCount">0</span></div>
             </div>
-        </div>
 
-        <div class="panel" id="gameContent"></div>
+            <div class="question" id="fillQuestion">
+                Press Start Game to begin!
+            </div>
+
+            <input id="fillAnswer" placeholder="Type your answer..." disabled
+                onkeydown="if(event.key==='Enter')checkFill()">
+
+            <div class="feedback" id="fillFeedback"></div>
+
+            <button class="btn btn-cyan" id="fillStart" onclick="startFill()">Start Game</button>
+            <button class="btn btn-gray" onclick="navigate('games')">Exit Game</button>
+        </div>
     </div>
 </section>
 
+<!-- DASH GAME -->
 
-<!-- STATISTICS -->
+<section id="dash" class="page">
+    <div class="game-box">
+        <div class="panel">
+            <span class="tag">⚡ SPEED CHALLENGE</span>
+            <h2>Vocabulary Dash</h2>
+            <p class="muted">Answer as many questions as possible in 60 seconds!</p>
 
-<section id="stats" class="page">
+            <div class="game-stats">
+                <div class="game-stat">⏱️ <span id="dashTime">60</span>s</div>
+                <div class="game-stat">⭐ <span id="dashScore">0</span></div>
+                <div class="game-stat">🔥 <span id="dashStreak">0</span></div>
+            </div>
 
+            <div class="progress"><div id="dashProgress"></div></div>
+
+            <div class="question" id="dashQuestion">Ready?</div>
+            <div class="answers" id="dashAnswers"></div>
+
+            <div class="feedback" id="dashFeedback"></div>
+            <button class="btn btn-pink" id="dashStart" onclick="startDash()">Start 60-Second Dash</button>
+            <button class="btn btn-gray" onclick="navigate('games')">Exit Game</button>
+        </div>
+    </div>
+</section>
+
+<!-- ODD GAME -->
+
+<section id="odd" class="page">
+    <div class="game-box">
+        <div class="panel">
+            <span class="tag">🔍 BRAIN CHALLENGE</span>
+            <h2>Odd One Out</h2>
+            <p class="muted">Three pairs are correct. One is wrong. Find it!</p>
+
+            <div class="game-stats">
+                <div class="game-stat">⭐ <span id="oddScore">0</span></div>
+                <div class="game-stat">Round <span id="oddRound">0</span></div>
+            </div>
+
+            <div class="question" id="oddQuestion">Ready for a challenge?</div>
+            <div class="answers" id="oddAnswers"></div>
+
+            <div class="feedback" id="oddFeedback"></div>
+            <button class="btn btn-cyan" onclick="startOdd()">Start / New Round</button>
+            <button class="btn btn-gray" onclick="navigate('games')">Exit Game</button>
+        </div>
+    </div>
+</section>
+
+<!-- PROGRESS -->
+
+<section id="progress" class="page">
     <div class="hero">
-        <span class="tag">YOUR ACHIEVEMENTS</span>
-        <h1>Player Statistics 🏆</h1>
-        <p>Track your progress and see how far your vocabulary skills have come.</p>
+        <h1>🏆 Your Learning Journey</h1>
+        <p>Keep practicing and watch your vocabulary skills grow!</p>
     </div>
 
-    <div class="grid">
-        <div class="card stat-card">
-            <div class="stat-icon">⭐</div>
-            <h2 id="statXP">0</h2>
-            <p>Total XP Earned</p>
-        </div>
-        <div class="card stat-card">
-            <div class="stat-icon">🎮</div>
-            <h2 id="statGames">0</h2>
-            <p>Games Played</p>
-        </div>
-        <div class="card stat-card">
-            <div class="stat-icon">✅</div>
-            <h2 id="statCorrect">0</h2>
-            <p>Correct Answers</p>
-        </div>
-        <div class="card stat-card">
-            <div class="stat-icon">🔥</div>
-            <h2 id="statStreak">0</h2>
-            <p>Best Streak</p>
-        </div>
+    <div class="stats">
+        <div class="stat"><div class="number" id="progressXP">0</div><small>Total XP</small></div>
+        <div class="stat"><div class="number" id="progressGames">0</div><small>Games Completed</small></div>
+        <div class="stat"><div class="number" id="progressCorrect">0</div><small>Correct Answers</small></div>
+        <div class="stat"><div class="number" id="progressStreak">0</div><small>Best Streak</small></div>
     </div>
 
-    <div class="section-heading"><h2>🎖️ Your Level</h2></div>
-    <div class="card">
-        <h2 id="levelName">Level 1: Beginner</h2>
-        <p class="muted" id="levelDescription">Keep playing to earn XP!</p>
+    <div class="panel">
+        <h2>⭐ Your Level</h2>
+        <h3 id="levelName">Level 1: Beginner</h3>
         <div class="progress"><div id="levelProgress"></div></div>
-        <p class="small muted" id="levelXP"></p>
+        <p class="muted" id="levelDescription">Earn XP to reach the next level!</p>
     </div>
 
-    <div class="section-heading"><h2>📊 Vocabulary Collection</h2></div>
-    <div class="grid">
-        <div class="card">
-            <h3>Total Lists</h3>
-            <h2 id="statLists">0</h2>
-        </div>
-        <div class="card">
-            <h3>Total Vocabulary Words</h3>
-            <h2 id="statWords">0</h2>
-        </div>
+    <div class="panel">
+        <h2>📈 Game Statistics</h2>
+        <p>Vocabulary lists created: <strong id="statLists">0</strong></p>
+        <p>Words stored: <strong id="statWords">0</strong></p>
+        <p>Correct answers: <strong id="statCorrect">0</strong></p>
+        <p>Games played: <strong id="statGames">0</strong></p>
     </div>
-
-    <div class="section-heading"><h2>Game History</h2></div>
-    <div class="card" id="historyContainer"></div>
-
 </section>
 
-
-<footer>VOCAB ARCADE • Learn Something New Every Day 🎮</footer>
+<footer>VOCAB ARCADE · LEARN SOMETHING NEW EVERY DAY ✨</footer>
 
 </main>
 </div>
 
-
 <script>
 
-// ============================================
+// =====================================
 // DATA AND STORAGE
-// ============================================
+// =====================================
 
 const STORAGE_KEY = "vocabArcadeUltimate";
 
-function defaultData() {
-    return {
+let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+
+if (!data) {
+    data = {
         lists: [
-            {id:"default",name:"My Vocabulary",words:[]}
+            {id:"default",name:"My First Vocabulary List",words:[]}
         ],
-        activeListId:"default",
+        active:"default",
         xp:0,
         games:0,
         correct:0,
-        bestStreak:0,
-        history:[]
+        bestStreak:0
     };
 }
 
-function loadData() {
-    try {
-        const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if(!saved || !Array.isArray(saved.lists))return defaultData();
-
-        saved.lists.forEach(list=>{
-            if(!Array.isArray(list.words))list.words=[];
-        });
-
-        if(!saved.lists.length)saved.lists=defaultData().lists;
-
-        if(!saved.lists.some(l=>l.id===saved.activeListId)) {
-            saved.activeListId=saved.lists[0].id;
-        }
-
-        return {
-            ...defaultData(),
-            ...saved,
-            xp:Number(saved.xp)||0,
-            games:Number(saved.games)||0,
-            correct:Number(saved.correct)||0,
-            bestStreak:Number(saved.bestStreak)||0,
-            history:Array.isArray(saved.history)?saved.history:[]
-        };
-    } catch(e) {
-        return defaultData();
-    }
-}
-
-let data=loadData();
-let editingWord=null;
+let editingListId = null;
 
 function save() {
     localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-    updateUI();
+    updateDashboard();
 }
 
 function activeList() {
-    return data.lists.find(l=>l.id===data.activeListId)||data.lists[0];
+    return data.lists.find(l => l.id === data.active);
 }
 
 function currentWords() {
-    return activeList().words;
+    return activeList()?.words || [];
 }
 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g,c=>({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#39;"
-    }[c]));
+function updateDashboard() {
+    const list = activeList();
+    const words = currentWords();
+    const totalWords = data.lists.reduce((sum,l)=>sum+l.words.length,0);
+
+    document.getElementById("topXP").textContent=data.xp;
+    document.getElementById("homeWords").textContent=words.length;
+    document.getElementById("homeLists").textContent=data.lists.length;
+    document.getElementById("homeXP").textContent=data.xp;
+    document.getElementById("homeGames").textContent=data.games;
+
+    document.getElementById("activeListName").textContent=list?.name || "No list selected";
+    document.getElementById("activeListInfo").textContent=words.length+" vocabulary words available";
+
+    document.getElementById("progressXP").textContent=data.xp;
+    document.getElementById("progressGames").textContent=data.games;
+    document.getElementById("progressCorrect").textContent=data.correct;
+    document.getElementById("progressStreak").textContent=data.bestStreak;
+
+    document.getElementById("statLists").textContent=data.lists.length;
+    document.getElementById("statWords").textContent=totalWords;
+    document.getElementById("statCorrect").textContent=data.correct;
+    document.getElementById("statGames").textContent=data.games;
+
+    let level=Math.floor(data.xp/100)+1;
+    let levelNames=["Beginner","Word Explorer","Vocabulary Pro","Word Master","Legend"];
+    document.getElementById("levelName").textContent=
+        "Level "+level+": "+levelNames[Math.min(level-1,4)];
+
+    document.getElementById("levelProgress").style.width=(data.xp%100)+"%";
+    document.getElementById("levelDescription").textContent=
+        (100-data.xp%100)+" XP until your next level!";
+
+    document.getElementById("homeLists").textContent=data.lists.length;
 }
 
-function shuffle(array) {
-    let a=[...array];
-    for(let i=a.length-1;i>0;i--) {
-        let j=Math.floor(Math.random()*(i+1));
-        [a[i],a[j]]=[a[j],a[i]];
-    }
-    return a;
-}
-
-function randomWords(n) {
-    return shuffle(currentWords()).slice(0,n);
-}
-
-function award(points) {
-    data.xp+=points;
-    if(game)game.score+=points;
-    updateUI();
+function award(amount) {
+    data.xp+=amount;
     save();
 }
 
-function requireWords(n=1) {
-    if(currentWords().length<n) {
-        alert("You need at least "+n+" vocabulary words in your active list to play this game. Add some words first!");
+function navigate(page,button) {
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+    if(button) button.classList.add("active");
+
+    const titles={
+        home:"Welcome to Vocab Arcade",
+        library:"Your Vocabulary Library",
+        games:"The Game Room",
+        progress:"Your Progress",
+        fill:"Fill in the Blank",
+        dash:"Vocabulary Dash",
+        odd:"Odd One Out"
+    };
+
+    document.getElementById("pageTitle").textContent=titles[page] || "Vocab Arcade";
+
+    updateDashboard();
+
+    if(page==="library") renderLists();
+}
+
+function shuffle(array) {
+    return [...array].sort(()=>Math.random()-.5);
+}
+
+// =====================================
+// VOCABULARY LIST MANAGEMENT
+// =====================================
+
+function createList() {
+    const name=document.getElementById("listName").value.trim();
+
+    if(!name) {
+        alert("Enter a name for your vocabulary list.");
+        return;
+    }
+
+    const list={
+        id:"list_"+Date.now(),
+        name,
+        words:[]
+    };
+
+    data.lists.push(list);
+    data.active=list.id;
+
+    document.getElementById("listName").value="";
+    save();
+    renderLists();
+    openEditor(list.id);
+}
+
+function renderLists() {
+    const container=document.getElementById("listsContainer");
+    container.innerHTML="";
+
+    data.lists.forEach(list=>{
+        const card=document.createElement("div");
+        card.className="list-card"+(list.id===data.active?" selected":"");
+
+        const title=document.createElement("h3");
+        title.textContent="📘 "+list.name;
+
+        const count=document.createElement("p");
+        count.textContent=list.words.length+" vocabulary words";
+
+        const status=document.createElement("span");
+        status.className="tag";
+        status.textContent=list.id===data.active?"ACTIVE LIST":"SELECT LIST";
+
+        card.append(title,count,status);
+        card.onclick=()=>openEditor(list.id);
+        container.appendChild(card);
+    });
+}
+
+function openEditor(id) {
+    editingListId=id;
+    const list=data.lists.find(l=>l.id===id);
+
+    if(!list)return;
+
+    document.getElementById("listEditor").classList.remove("hidden");
+    document.getElementById("editorTitle").textContent=list.name;
+    document.getElementById("editorCount").textContent=list.words.length+" words";
+
+    renderEditorWords();
+    document.getElementById("listEditor").scrollIntoView({behavior:"smooth"});
+}
+
+function closeEditor() {
+    document.getElementById("listEditor").classList.add("hidden");
+    editingListId=null;
+}
+
+function renderEditorWords() {
+    const list=data.lists.find(l=>l.id===editingListId);
+    const container=document.getElementById("editorWords");
+
+    container.innerHTML="";
+
+    if(!list || list.words.length===0) {
+        container.innerHTML='<div class="empty">No words yet. Add your first vocabulary word above!</div>';
+    } else {
+        list.words.forEach((item,index)=>{
+            const div=document.createElement("div");
+            div.className="word-item";
+
+            const info=document.createElement("div");
+            const word=document.createElement("strong");
+            word.textContent=item.word;
+
+            const definition=document.createElement("small");
+            definition.textContent=item.definition;
+
+            info.append(word,definition);
+
+            const actions=document.createElement("div");
+            actions.className="word-actions";
+
+            const edit=document.createElement("button");
+            edit.className="btn btn-small btn-gray";
+            edit.textContent="Edit";
+            edit.onclick=()=>editWord(index);
+
+            const remove=document.createElement("button");
+            remove.className="btn btn-small btn-red";
+            remove.textContent="×";
+            remove.onclick=()=>removeWord(index);
+
+            actions.append(edit,remove);
+            div.append(info,actions);
+            container.appendChild(div);
+        });
+    }
+
+    document.getElementById("editorCount").textContent=
+        (list?.words.length || 0)+" words";
+}
+
+function addWord() {
+    const word=document.getElementById("wordInput").value.trim();
+    const definition=document.getElementById("definitionInput").value.trim();
+    const list=data.lists.find(l=>l.id===editingListId);
+
+    if(!list)return;
+
+    if(!word || !definition) {
+        alert("Please enter both a word and a definition.");
+        return;
+    }
+
+    if(list.words.some(w=>w.word.toLowerCase()===word.toLowerCase())) {
+        alert("This word already exists in this list.");
+        return;
+    }
+
+    list.words.push({word,definition});
+
+    document.getElementById("wordInput").value="";
+    document.getElementById("definitionInput").value="";
+
+    save();
+    renderEditorWords();
+    renderLists();
+}
+
+function removeWord(index) {
+    const list=data.lists.find(l=>l.id===editingListId);
+    if(!list)return;
+
+    if(confirm("Delete this vocabulary word?")) {
+        list.words.splice(index,1);
+        save();
+        renderEditorWords();
+        renderLists();
+    }
+}
+
+function editWord(index) {
+    const list=data.lists.find(l=>l.id===editingListId);
+    if(!list)return;
+
+    const item=list.words[index];
+
+    const newWord=prompt("Edit vocabulary word:",item.word);
+    if(newWord===null)return;
+
+    const newDefinition=prompt("Edit definition:",item.definition);
+    if(newDefinition===null)return;
+
+    if(!newWord.trim() || !newDefinition.trim()) {
+        alert("Word and definition cannot be empty.");
+        return;
+    }
+
+    list.words[index]={
+        word:newWord.trim(),
+        definition:newDefinition.trim()
+    };
+
+    save();
+    renderEditorWords();
+}
+
+function setActiveList(id) {
+    data.active=id;
+    save();
+    renderLists();
+    openEditor(id);
+}
+
+function renameList() {
+    const list=data.lists.find(l=>l.id===editingListId);
+    if(!list)return;
+
+    const name=prompt("Enter the new list name:",list.name);
+    if(name && name.trim()) {
+        list.name=name.trim();
+        save();
+        renderLists();
+        openEditor(editingListId);
+    }
+}
+
+function deleteList() {
+    if(data.lists.length<=1) {
+        alert("You must keep at least one vocabulary list.");
+        return;
+    }
+
+    if(!confirm("Delete this entire vocabulary list and all its words?"))return;
+
+    data.lists=data.lists.filter(l=>l.id!==editingListId);
+
+    if(data.active===editingListId) {
+        data.active=data.lists[0].id;
+    }
+
+    editingListId=null;
+    document.getElementById("listEditor").classList.add("hidden");
+
+    save();
+    renderLists();
+}
+
+function exportList() {
+    const list=data.lists.find(l=>l.id===editingListId);
+    if(!list)return;
+
+    const content=list.words.map(w=>w.word+","+w.definition).join("\n");
+
+    const blob=new Blob([content],{type:"text/plain"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+
+    a.href=url;
+    a.download=list.name.replace(/[^a-z0-9]/gi,"_")+".txt";
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+
+function importList() {
+    const file=document.getElementById("importFile").files[0];
+    const list=data.lists.find(l=>l.id===editingListId);
+
+    if(!file || !list) {
+        alert("Choose a vocabulary file first.");
+        return;
+    }
+
+    const reader=new FileReader();
+
+    reader.onload=()=>{
+        let added=0;
+
+        reader.result.split(/\r?\n/).forEach(line=>{
+            const parts=line.split(",");
+            if(parts.length<2)return;
+
+            const word=parts.shift().trim();
+            const definition=parts.join(",").trim();
+
+            if(word && definition &&
+               !list.words.some(w=>w.word.toLowerCase()===word.toLowerCase())) {
+                list.words.push({word,definition});
+                added++;
+            }
+        });
+
+        save();
+        renderEditorWords();
+        renderLists();
+
+        alert(added+" words imported successfully!");
+    };
+
+    reader.readAsText(file);
+}
+
+// =====================================
+// GAME HELPERS
+// =====================================
+
+function requireWords(minimum) {
+    if(currentWords().length<minimum) {
+        alert("Your active vocabulary list needs at least "+minimum+" words to play this game. Add more words in the Vocabulary Library!");
         navigate("library");
         return false;
     }
     return true;
 }
 
-
-// ============================================
-// NAVIGATION
-// ============================================
-
-const titles={
-    home:["Dashboard","Welcome to your vocabulary arcade!"],
-    library:["Vocabulary Library","Build and organize your word collections."],
-    games:["Games Arcade","Choose your next vocabulary challenge."],
-    play:["Game Time!","Put your vocabulary knowledge to the test."],
-    stats:["Your Statistics","Track your progress and achievements."]
-};
-
-function navigate(page) {
-    if(page!=="play")stopTimers();
-
-    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-    document.getElementById(page).classList.add("active");
-
-    document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
-
-    let navIndex={home:0,library:1,games:2,stats:3}[page];
-
-    if(navIndex!==undefined) {
-        document.querySelectorAll(".nav-btn")[navIndex].classList.add("active");
-    }
-
-    document.getElementById("pageTitle").textContent=titles[page][0];
-    document.getElementById("pageSubtitle").textContent=titles[page][1];
-
-    updateUI();
-
-    if(page==="library")renderLibrary();
-    if(page==="games")renderGames();
-    if(page==="stats")renderStats();
-}
-
-function leaveGame() {
-    stopTimers();
-    game=null;
-    navigate("games");
-}
-
-
-// ============================================
-// DASHBOARD AND UI
-// ============================================
-
-function levelInfo() {
-    let level=Math.floor(data.xp/100)+1;
-    let current=data.xp%100;
-    return {level,current,remaining:100-current};
-}
-
-function updateUI() {
-    let list=activeList();
-    let level=levelInfo();
-
-    document.getElementById("topXP").textContent=data.xp;
-    document.getElementById("homeXP").textContent=data.xp;
-    document.getElementById("homeWords").textContent=list.words.length;
-    document.getElementById("homeGames").textContent=data.games;
-    document.getElementById("homeStreak").textContent=data.bestStreak;
-
-    document.getElementById("activeListName").textContent=list.name;
-    document.getElementById("activeListCount").textContent=list.words.length+" words available";
-
-    document.getElementById("sideLevel").textContent="Level "+level.level;
-    document.getElementById("sideProgress").style.width=level.current+"%";
-
-    document.getElementById("statXP").textContent=data.xp;
-    document.getElementById("statGames").textContent=data.games;
-    document.getElementById("statCorrect").textContent=data.correct;
-    document.getElementById("statStreak").textContent=data.bestStreak;
-    document.getElementById("statLists").textContent=data.lists.length;
-    document.getElementById("statWords").textContent=
-        data.lists.reduce((n,l)=>n+l.words.length,0);
-
-    if(document.getElementById("allGames")) {
-        document.getElementById("gameListLabel").textContent=
-            "Currently playing with: "+list.name;
-    }
-}
-
-
-// ============================================
-// VOCABULARY LIST MANAGEMENT
-// ============================================
-
-function createList() {
-    let name=prompt("What would you like to name your new vocabulary list?");
-    if(!name || !name.trim())return;
-
-    let id="list_"+Date.now();
-
-    data.lists.push({
-        id,
-        name:name.trim(),
-        words:[]
-    });
-
-    data.activeListId=id;
-    save();
-    renderLibrary();
-}
-
-function selectList(id) {
-    data.activeListId=id;
-    save();
-    renderLibrary();
-}
-
-function renameList(id) {
-    let list=data.lists.find(l=>l.id===id);
-    if(!list)return;
-
-    let name=prompt("Enter a new name:",list.name);
-    if(!name || !name.trim())return;
-
-    list.name=name.trim();
-    save();
-    renderLibrary();
-}
-
-function deleteList(id) {
-    if(data.lists.length<=1) {
-        alert("You must keep at least one vocabulary list.");
-        return;
-    }
-
-    let list=data.lists.find(l=>l.id===id);
-    if(!list)return;
-
-    if(!confirm("Delete the list '"+list.name+"' and all its words?"))return;
-
-    data.lists=data.lists.filter(l=>l.id!==id);
-
-    if(data.activeListId===id)data.activeListId=data.lists[0].id;
-
-    save();
-    renderLibrary();
-}
-
-function renderLibrary() {
-    let grid=document.getElementById("listsGrid");
-    grid.innerHTML="";
-
-    data.lists.forEach(list=>{
-        let selected=list.id===data.activeListId;
-        let card=document.createElement("div");
-
-        card.className="list-item"+(selected?" selected":"");
-
-        card.innerHTML=`
-            <span class="tag">${selected?"✓ ACTIVE LIST":"VOCABULARY LIST"}</span>
-            <h3>${escapeHTML(list.name)}</h3>
-            <p class="muted small">${list.words.length} words</p>
-            <div class="toolbar">
-                <button class="btn btn-small btn-cyan" onclick="selectList('${list.id}')">Select</button>
-                <button class="btn btn-small btn-gray" onclick="renameList('${list.id}')">Rename</button>
-                <button class="btn btn-small btn-danger" onclick="deleteList('${list.id}')">Delete</button>
-            </div>
-        `;
-
-        grid.appendChild(card);
-    });
-
-    document.getElementById("libraryHeading").textContent=
-        "Manage Words: "+activeList().name;
-
-    renderWords();
-}
-
-function addWord() {
-    let word=document.getElementById("wordInput").value.trim();
-    let definition=document.getElementById("definitionInput").value.trim();
-
-    if(!word || !definition) {
-        alert("Please enter both a vocabulary word and its definition.");
-        return;
-    }
-
-    let list=activeList();
-
-    if(editingWord!==null) {
-        list.words[editingWord]={word,definition};
-        editingWord=null;
-    } else {
-        list.words.push({word,definition});
-    }
-
-    document.getElementById("wordInput").value="";
-    document.getElementById("definitionInput").value="";
-    document.getElementById("addWordBtn").textContent="+ Add Word";
-
-    save();
-    renderLibrary();
-}
-
-function editWord(index) {
-    let item=currentWords()[index];
-    if(!item)return;
-
-    editingWord=index;
-    document.getElementById("wordInput").value=item.word;
-    document.getElementById("definitionInput").value=item.definition;
-    document.getElementById("addWordBtn").textContent="Save Changes";
-
-    document.getElementById("wordInput").scrollIntoView({behavior:"smooth"});
-}
-
-function cancelEdit() {
-    editingWord=null;
-    document.getElementById("wordInput").value="";
-    document.getElementById("definitionInput").value="";
-    document.getElementById("addWordBtn").textContent="+ Add Word";
-}
-
-function deleteWord(index) {
-    if(!confirm("Delete this vocabulary word?"))return;
-
-    currentWords().splice(index,1);
-    save();
-    renderLibrary();
-}
-
-function renderWords() {
-    let container=document.getElementById("wordsContainer");
-    let words=currentWords();
-
-    document.getElementById("wordCount").textContent=words.length+" words";
-
-    if(!words.length) {
-        container.innerHTML=`
-            <div class="empty">
-                <h2>📖 Your list is empty!</h2>
-                <p>Add your first vocabulary word above to get started.</p>
-            </div>`;
-        return;
-    }
-
-    container.innerHTML="";
-
-    words.forEach((item,index)=>{
-        let row=document.createElement("div");
-        row.className="word-row";
-
-        row.innerHTML=`
-            <div>
-                <strong>${escapeHTML(item.word)}</strong>
-                <p>${escapeHTML(item.definition)}</p>
-            </div>
-            <div class="word-actions">
-                <button class="btn btn-small btn-gray" onclick="editWord(${index})">Edit</button>
-                <button class="btn btn-small btn-danger" onclick="deleteWord(${index})">✕</button>
-            </div>
-        `;
-
-        container.appendChild(row);
-    });
-}
-
-
-// ============================================
-// IMPORT AND EXPORT
-// ============================================
-
-function exportList() {
-    let list=activeList();
-
-    let blob=new Blob(
-        [JSON.stringify(list,null,2)],
-        {type:"application/json"}
-    );
-
-    let url=URL.createObjectURL(blob);
-    let a=document.createElement("a");
-
-    a.href=url;
-    a.download=list.name.replace(/[^a-z0-9]/gi,"_")+".json";
-    a.click();
-
-    URL.revokeObjectURL(url);
-}
-
-function importList(event) {
-    let file=event.target.files[0];
-    if(!file)return;
-
-    let reader=new FileReader();
-
-    reader.onload=()=>{
-        try {
-            let text=reader.result;
-            let words=[];
-
-            if(file.name.toLowerCase().endsWith(".json")) {
-                let parsed=JSON.parse(text);
-                if(Array.isArray(parsed))words=parsed;
-                else if(Array.isArray(parsed.words))words=parsed.words;
-                else throw new Error("No word list found");
-            } else {
-                let lines=text.split(/\r?\n/).filter(Boolean);
-                let separator=file.name.toLowerCase().endsWith(".csv")?",":"\t";
-
-                words=lines.map(line=>{
-                    let parts=line.split(separator);
-                    return {
-                        word:parts[0]?.trim().replace(/^"|"$/g,""),
-                        definition:parts.slice(1).join(separator).trim().replace(/^"|"$/g,"")
-                    };
-                });
-            }
-
-            words=words.filter(w=>
-                w && typeof w.word==="string" &&
-                typeof w.definition==="string" &&
-                w.word.trim() && w.definition.trim()
-            );
-
-            if(!words.length)throw new Error("No valid vocabulary found");
-
-            currentWords().push(...words.map(w=>({
-                word:w.word.trim(),
-                definition:w.definition.trim()
-            })));
-
-            save();
-            renderLibrary();
-
-            alert(words.length+" vocabulary words imported!");
-        } catch(e) {
-            alert("Could not import this file. Check its format.");
-        }
-
-        event.target.value="";
-    };
-
-    reader.readAsText(file);
-}
-
-
-// ============================================
-// GAME MENU
-// ============================================
-
-const gameInfo=[
-    ["blank","📝","Fill in the Blank","Use the definition to remember the missing vocabulary word.","Recall"],
-    ["dash","⚡","Vocabulary Dash","Race against the clock and answer as many questions as possible.","Speed"],
-    ["odd","🧩","Odd One Out","Find the vocabulary word paired with the wrong definition.","Logic"],
-    ["scramble","🔀","Word Scramble","Unscramble letters using the definition as a clue.","Spelling"],
-    ["memory","🃏","Memory Match","Flip cards to match words with their definitions.","Memory"],
-    ["truefalse","⚖️","True or False","Decide whether each word matches its definition.","Understanding"],
-    ["missing","🔤","Missing Letters","Identify words with some letters hidden.","Word Puzzle"],
-    ["detective","🎯","Definition Detective","Race to find the correct definition before time runs out.","Challenge"]
-];
-
-function renderGames() {
-    let container=document.getElementById("allGames");
-    container.innerHTML="";
-
-    gameInfo.forEach(info=>{
-        let card=document.createElement("div");
-        card.className="card game-card";
-
-        card.innerHTML=`
-            <div class="game-icon">${info[1]}</div>
-            <h3>${info[2]}</h3>
-            <p>${info[3]}</p>
-            <span class="tag">${info[4].toUpperCase()}</span>
-            <p class="play-label">PLAY NOW →</p>
-        `;
-
-        card.onclick=()=>startGame(info[0]);
-        container.appendChild(card);
-    });
-
-    document.getElementById("featuredGames").innerHTML="";
-
-    gameInfo.slice(0,3).forEach(info=>{
-        let card=document.createElement("div");
-        card.className="card game-card";
-        card.innerHTML=`
-            <div class="game-icon">${info[1]}</div>
-            <h3>${info[2]}</h3>
-            <p>${info[3]}</p>
-            <span class="play-label">PLAY NOW →</span>
-        `;
-        card.onclick=()=>startGame(info[0]);
-        document.getElementById("featuredGames").appendChild(card);
-    });
-}
-
-
-// ============================================
-// GAME ENGINE
-// ============================================
-
-let game=null;
-let timer=null;
-let delayTimer=null;
-
-function stopTimers() {
-    if(timer)clearInterval(timer);
-    if(delayTimer)clearTimeout(delayTimer);
-    timer=null;
-    delayTimer=null;
-}
-
-function startGame(type) {
-    let minimum=type==="memory"?4:type==="odd"?4:1;
-
-    if(!requireWords(minimum))return;
-
-    stopTimers();
-
-    game={
-        type,
-        score:0,
-        round:0,
-        streak:0,
-        current:null,
-        active:true,
-        answered:false,
-        time:type==="dash"?60:type==="detective"?45:0,
-        pairs:[],
-        selected:[],
-        matched:0,
-        moves:0,
-        total:type==="truefalse"?10:0
-    };
-
+function finishGame() {
     data.games++;
-    data.history.unshift({
-        type:gameInfo.find(g=>g[0]===type)[2],
-        date:new Date().toLocaleDateString()
-    });
-    data.history=data.history.slice(0,15);
-    save();
-
-    navigate("play");
-
-    if(type==="memory") {
-        setupMemory();
-    } else if(type==="dash" || type==="detective") {
-        startClock();
-        nextQuestion();
-    } else {
-        nextQuestion();
-    }
-
-    updateGameHeader();
-}
-
-function updateGameHeader() {
-    if(!game)return;
-
-    document.getElementById("gameScore").textContent=game.score;
-
-    document.getElementById("gameRound").textContent=
-        game.type==="truefalse"?
-        "Round "+game.round+"/10":
-        "Round "+(game.round+1);
-}
-
-function addGamePoints(points) {
-    game.score+=points;
-    data.xp+=points;
-    updateGameHeader();
     save();
 }
 
-function recordAnswer(correct) {
-    if(correct) {
-        game.streak++;
-        data.correct++;
-        data.bestStreak=Math.max(data.bestStreak,game.streak);
-        addGamePoints(10);
-    } else {
-        game.streak=0;
-        save();
-    }
-}
-
-function getDistractors(correct,count=3) {
-    let alternatives=shuffle(currentWords().filter(w=>w.word!==correct.word));
-    return shuffle([correct,...alternatives.slice(0,count)]);
-}
-
-function showFeedback(text,correct=false) {
-    let el=document.getElementById("gameFeedback");
-    if(!el)return;
-    el.textContent=text;
-    el.style.color=correct?"var(--green)":"var(--pink)";
-}
-
-function gameLayout(tag,title,description,content) {
-    document.getElementById("gameContent").innerHTML=`
-        <span class="tag">${tag}</span>
-        <h2>${title}</h2>
-        <p class="muted small">${description}</p>
-        ${content}
-    `;
-}
-
-function nextQuestion() {
-    if(!game || !game.active)return;
-
-    if(game.type==="blank")showBlank();
-    if(game.type==="dash")showDash();
-    if(game.type==="odd")showOdd();
-    if(game.type==="scramble")showScramble();
-    if(game.type==="truefalse")showTrueFalse();
-    if(game.type==="missing")showMissing();
-    if(game.type==="detective")showDetective();
-
-    updateGameHeader();
-}
-
-
-// ============================================
+// =====================================
 // GAME 1: FILL IN THE BLANK
-// ============================================
+// =====================================
 
-function showBlank() {
-    game.current=currentWords()[Math.floor(Math.random()*currentWords().length)];
-    game.answered=false;
+let fillState={score:0,streak:0,count:0,current:null,answered:false,active:false};
 
-    gameLayout(
-        "📝 VOCABULARY RECALL",
-        "Fill in the Blank",
-        "Read the definition and enter the matching word.",
-        `
-        <div class="question">${escapeHTML(game.current.definition)}</div>
-        <div class="field">
-            <input id="gameAnswer" placeholder="What is the word?" autocomplete="off">
-        </div>
-        <div class="feedback" id="gameFeedback"></div>
-        <div class="game-controls">
-            <button class="btn btn-cyan" onclick="checkTextAnswer()">Check Answer</button>
-            <button class="btn btn-gray" onclick="skipQuestion()">Skip</button>
-        </div>
-        `
-    );
+function startFill() {
+    if(!requireWords(1))return;
 
-    document.getElementById("gameAnswer").addEventListener("keydown",e=>{
-        if(e.key==="Enter")checkTextAnswer();
-    });
+    fillState={score:0,streak:0,count:0,current:null,answered:false,active:true};
+
+    document.getElementById("fillScore").textContent="0";
+    document.getElementById("fillStreak").textContent="0";
+    document.getElementById("fillCount").textContent="0";
+    document.getElementById("fillStart").textContent="Restart Game";
+
+    navigate("fill");
+    nextFill();
 }
 
-function checkTextAnswer() {
-    if(!game || game.answered)return;
+function nextFill() {
+    const list=currentWords();
 
-    let answer=document.getElementById("gameAnswer").value.trim();
+    if(!list.length)return;
+
+    fillState.current=list[Math.floor(Math.random()*list.length)];
+    fillState.answered=false;
+
+    document.getElementById("fillQuestion").textContent=
+        "Which word matches this definition?\n\n"+fillState.current.definition;
+
+    document.getElementById("fillAnswer").value="";
+    document.getElementById("fillAnswer").disabled=false;
+    document.getElementById("fillAnswer").focus();
+    document.getElementById("fillFeedback").textContent="";
+}
+
+function checkFill() {
+    if(!fillState.active || fillState.answered || !fillState.current)return;
+
+    const answer=document.getElementById("fillAnswer").value.trim();
+
     if(!answer)return;
 
-    game.answered=true;
+    fillState.answered=true;
+    fillState.count++;
 
-    let correct=answer.toLowerCase()===game.current.word.toLowerCase();
+    if(answer.toLowerCase()===fillState.current.word.toLowerCase()) {
+        fillState.streak++;
+        fillState.score+=10;
+        data.correct++;
 
-    recordAnswer(correct);
+        const bonus=fillState.streak%3===0?5:0;
+        const earned=10+bonus;
 
-    if(correct) {
-        showFeedback("🎉 Correct! +10 XP",true);
+        award(earned);
+
+        fillState.score+=bonus;
+
+        document.getElementById("fillFeedback").textContent=
+            "🎉 Correct! +"+earned+" XP"+(bonus?" Streak bonus!":"");
     } else {
-        showFeedback("The correct answer was: "+game.current.word);
+        fillState.streak=0;
+
+        document.getElementById("fillFeedback").textContent=
+            "💡 The correct answer was "+fillState.current.word;
     }
 
-    finishAnswer();
-}
+    data.bestStreak=Math.max(data.bestStreak,fillState.streak);
 
+    document.getElementById("fillScore").textContent=fillState.score;
+    document.getElementById("fillStreak").textContent=fillState.streak;
+    document.getElementById("fillCount").textContent=fillState.count;
+    document.getElementById("fillAnswer").disabled=true;
 
-// ============================================
-// GAME 2: VOCABULARY DASH
-// ============================================
-
-function showDash() {
-    game.current=currentWords()[Math.floor(Math.random()*currentWords().length)];
-    game.answered=false;
-
-    let options=getDistractors(game.current);
-
-    gameLayout(
-        "⚡ 60-SECOND SPEED ROUND",
-        "Vocabulary Dash",
-        "Answer as many questions as possible before the clock reaches zero!",
-        `
-        <div class="game-stats">
-            <div class="game-stat">⏱️ <span id="questionTime">${game.time}</span>s</div>
-        </div>
-        <div class="progress"><div id="dashProgress" style="width:${game.time/60*100}%"></div></div>
-        <div class="question">${escapeHTML(game.current.definition)}</div>
-        <div class="answers">
-            ${options.map(o=>`
-                <button class="answer-btn" onclick="answerChoice('${encodeURIComponent(o.word)}')">${escapeHTML(o.word)}</button>
-            `).join("")}
-        </div>
-        <div class="feedback" id="gameFeedback"></div>
-        `
-    );
-}
-
-
-// ============================================
-// GAME 3: ODD ONE OUT
-// ============================================
-
-function showOdd() {
-    let words=randomWords(4);
-    let wrongIndex=Math.floor(Math.random()*4);
-
-    let pairs=words.map((word,index)=>({
-        word,
-        definition:index===wrongIndex?
-            words[(index+1)%4].definition:word.definition,
-        wrong:index===wrongIndex
-    }));
-
-    game.current={pairs,wrongIndex};
-    game.answered=false;
-
-    gameLayout(
-        "🧩 LOGIC CHALLENGE",
-        "Odd One Out",
-        "Three word-definition pairs are correct. One is incorrect. Find it!",
-        `
-        <div class="answers">
-        ${pairs.map((p,i)=>`
-            <button class="answer-btn" onclick="answerOdd(${i})">
-                <strong>${escapeHTML(p.word.word)}</strong>
-                <br><br>
-                ${escapeHTML(p.definition)}
-            </button>
-        `).join("")}
-        </div>
-        <div class="feedback" id="gameFeedback"></div>
-        `
-    );
-}
-
-function answerOdd(index) {
-    if(!game || game.answered)return;
-    game.answered=true;
-
-    let correct=game.current.wrongIndex===index;
-    recordAnswer(correct);
-
-    let buttons=document.querySelectorAll("#gameContent .answer-btn");
-    buttons.forEach((b,i)=>{
-        if(i===game.current.wrongIndex)b.classList.add("wrong");
-        else if(i===index && correct)b.classList.add("correct");
-        b.disabled=true;
-    });
-
-    showFeedback(correct?"🎉 You found the incorrect pair! +10 XP":"Not quite! The highlighted pair was incorrect.",correct);
-    finishAnswer();
-}
-
-
-// ============================================
-// GAME 4: WORD SCRAMBLE
-// ============================================
-
-function scrambleWord(word) {
-    let chars=word.split("");
-    let result=word;
-
-    for(let i=0;i<20 && result.toLowerCase()===word.toLowerCase();i++) {
-        result=shuffle(chars).join("");
-    }
-
-    return result;
-}
-
-function showScramble() {
-    game.current=currentWords()[Math.floor(Math.random()*currentWords().length)];
-    game.answered=false;
-
-    let scrambled=scrambleWord(game.current.word);
-
-    gameLayout(
-        "🔀 LETTER PUZZLE",
-        "Word Scramble",
-        "Use the definition to figure out the original word.",
-        `
-        <div class="question">${escapeHTML(game.current.definition)}</div>
-        <div class="question" style="font-size:30px;letter-spacing:7px;color:var(--cyan)">
-            ${escapeHTML(scrambled)}
-        </div>
-        <input id="gameAnswer" placeholder="Unscramble the word..." autocomplete="off">
-        <div class="feedback" id="gameFeedback"></div>
-        <div class="game-controls">
-            <button class="btn btn-cyan" onclick="checkTextAnswer()">Check</button>
-            <button class="btn btn-gray" onclick="skipQuestion()">Skip</button>
-        </div>
-        `
-    );
-
-    document.getElementById("gameAnswer").addEventListener("keydown",e=>{
-        if(e.key==="Enter")checkTextAnswer();
-    });
-}
-
-
-// ============================================
-// GAME 5: MEMORY MATCH
-// ============================================
-
-function setupMemory() {
-    let words=randomWords(4);
-
-    game.pairs=[];
-
-    words.forEach((word,index)=>{
-        game.pairs.push({id:index,text:word.word,type:"word",matched:false});
-        game.pairs.push({id:index,text:word.definition,type:"definition",matched:false});
-    });
-
-    game.pairs=shuffle(game.pairs);
-    game.selected=[];
-    game.matched=0;
-    game.moves=0;
-
-    renderMemory();
-}
-
-function renderMemory() {
-    gameLayout(
-        "🃏 MEMORY CHALLENGE",
-        "Memory Match",
-        "Flip the cards and match all four words with their definitions.",
-        `
-        <div class="game-stats">
-            <div class="game-stat">Pairs: <span id="memPairs">${game.matched}</span>/4</div>
-            <div class="game-stat">Moves: <span id="memMoves">${game.moves}</span></div>
-        </div>
-        <div class="memory-grid" id="memoryGrid"></div>
-        <div class="feedback" id="gameFeedback"></div>
-        `
-    );
-
-    let grid=document.getElementById("memoryGrid");
-
-    game.pairs.forEach((card,index)=>{
-        let btn=document.createElement("button");
-        btn.className="memory-tile";
-
-        let visible=game.selected.includes(index)||card.matched;
-
-        btn.textContent=visible?card.text:"❓";
-
-        if(card.matched)btn.classList.add("matched");
-        else if(visible)btn.classList.add("revealed");
-
-        btn.disabled=card.matched||visible||game.locked||!game.active;
-        btn.onclick=()=>flipMemory(index);
-
-        grid.appendChild(btn);
-    });
-}
-
-function flipMemory(index) {
-    if(!game || !game.active || game.locked)return;
-    if(game.selected.includes(index)||game.pairs[index].matched)return;
-
-    game.selected.push(index);
-    renderMemory();
-
-    if(game.selected.length===2) {
-        game.moves++;
-
-        let [a,b]=game.selected.map(i=>game.pairs[i]);
-
-        if(a.id===b.id && a.type!==b.type) {
-            a.matched=true;
-            b.matched=true;
-            game.matched++;
-
-            recordAnswer(true);
-
-            game.selected=[];
-            showFeedback("✨ Match found! +10 XP",true);
-
-            if(game.matched===4) {
-                finishGame();
-                showFeedback("🏆 You matched all four pairs in "+game.moves+" moves!",true);
-            } else {
-                renderMemory();
-            }
-
-            updateMemoryStats();
-        } else {
-            game.locked=true;
-            showFeedback("Not a match! Try again.");
-
-            setTimeout(()=>{
-                if(!game || game.type!=="memory")return;
-                game.selected=[];
-                game.locked=false;
-                renderMemory();
-                updateMemoryStats();
-            },1000);
-        }
-    }
-
-    updateMemoryStats();
-}
-
-function updateMemoryStats() {
-    let pairs=document.getElementById("memPairs");
-    let moves=document.getElementById("memMoves");
-    if(pairs)pairs.textContent=game.matched;
-    if(moves)moves.textContent=game.moves;
-}
-
-
-// ============================================
-// GAME 6: TRUE OR FALSE
-// ============================================
-
-function showTrueFalse() {
-    let list=currentWords();
-
-    game.current=list[Math.floor(Math.random()*list.length)];
-    game.answered=false;
-
-    let truth=Math.random()<.5;
-    let definition=game.current.definition;
-
-    if(!truth) {
-        let alternatives=list.filter(w=>w.word!==game.current.word);
-        if(alternatives.length) {
-            definition=alternatives[Math.floor(Math.random()*alternatives.length)].definition;
-        } else {
-            truth=true;
-        }
-    }
-
-    game.truth=truth;
-
-    gameLayout(
-        "⚖️ TRUE OR FALSE",
-        "Is This Correct?",
-        "Read the vocabulary word and definition carefully.",
-        `
-        <div class="question">
-            <strong>${escapeHTML(game.current.word)}</strong>
-            <br><br>
-            ${escapeHTML(definition)}
-        </div>
-        <div class="answers">
-            <button class="answer-btn" onclick="answerTF(true)">✅ TRUE</button>
-            <button class="answer-btn" onclick="answerTF(false)">❌ FALSE</button>
-        </div>
-        <div class="feedback" id="gameFeedback"></div>
-        `
-    );
-}
-
-function answerTF(answer) {
-    if(!game || game.answered)return;
-
-    game.answered=true;
-
-    let correct=answer===game.truth;
-    recordAnswer(correct);
-
-    showFeedback(
-        correct?"🎉 Correct! +10 XP":
-        "Incorrect! The answer was "+(game.truth?"TRUE":"FALSE"),
-        correct
-    );
-
-    finishAnswer();
-}
-
-
-// ============================================
-// GAME 7: MISSING LETTERS
-// ============================================
-
-function makePattern(word) {
-    let chars=word.split("");
-    let positions=chars.map((c,i)=>/[a-z]/i.test(c)?i:-1).filter(i=>i>=0);
-
-    let count=Math.max(1,Math.floor(positions.length*.4));
-
-    shuffle(positions).slice(0,count).forEach(i=>{
-        chars[i]="_";
-    });
-
-    return chars.join("");
-}
-
-function showMissing() {
-    game.current=currentWords()[Math.floor(Math.random()*currentWords().length)];
-    game.answered=false;
-
-    let pattern=makePattern(game.current.word);
-
-    gameLayout(
-        "🔤 WORD PUZZLE",
-        "Missing Letters",
-        "Use the definition to complete the hidden word.",
-        `
-        <div class="question">${escapeHTML(game.current.definition)}</div>
-        <div class="question" style="font-size:30px;letter-spacing:6px;color:var(--cyan)">
-            ${escapeHTML(pattern.split("").join(" "))}
-        </div>
-        <input id="gameAnswer" placeholder="Enter the complete word..." autocomplete="off">
-        <div class="feedback" id="gameFeedback"></div>
-        <div class="game-controls">
-            <button class="btn btn-cyan" onclick="checkTextAnswer()">Check Answer</button>
-            <button class="btn btn-gray" onclick="skipQuestion()">Skip</button>
-        </div>
-        `
-    );
-
-    document.getElementById("gameAnswer").addEventListener("keydown",e=>{
-        if(e.key==="Enter")checkTextAnswer();
-    });
-}
-
-
-// ============================================
-// GAME 8: DEFINITION DETECTIVE
-// ============================================
-
-function showDetective() {
-    game.current=currentWords()[Math.floor(Math.random()*currentWords().length)];
-    game.answered=false;
-
-    let options=getDistractors(game.current);
-
-    gameLayout(
-        "🎯 SPEED CHALLENGE",
-        "Definition Detective",
-        "Find the correct definition before the clock runs out!",
-        `
-        <div class="game-stats">
-            <div class="game-stat">⏱️ <span id="detectiveTime">${game.time}</span>s</div>
-        </div>
-        <div class="progress">
-            <div id="detectiveProgress" style="width:${game.time/45*100}%"></div>
-        </div>
-        <div class="question">
-            What is the correct definition of:
-            <br><strong style="color:var(--cyan)">${escapeHTML(game.current.word)}</strong>?
-        </div>
-        <div class="answers">
-            ${options.map(o=>`
-                <button class="answer-btn" onclick="answerDetective('${encodeURIComponent(o.word)}')">
-                    ${escapeHTML(o.definition)}
-                </button>
-            `).join("")}
-        </div>
-        <div class="feedback" id="gameFeedback"></div>
-        `
-    );
-}
-
-
-// ============================================
-// MULTIPLE CHOICE ANSWERS
-// ============================================
-
-function answerChoice(encodedWord) {
-    if(!game || game.answered)return;
-
-    game.answered=true;
-
-    let word=decodeURIComponent(encodedWord);
-    let correct=word===game.current.word;
-
-    recordAnswer(correct);
-
-    let buttons=document.querySelectorAll("#gameContent .answer-btn");
-
-    buttons.forEach(btn=>{
-        let value=btn.textContent.trim();
-        if(value===game.current.word)btn.classList.add("correct");
-        btn.disabled=true;
-    });
-
-    showFeedback(correct?"⚡ Correct! +10 XP":"The correct answer was: "+game.current.word,correct);
-
-    finishAnswer();
-}
-
-function answerDetective(encodedWord) {
-    if(!game || game.answered)return;
-
-    game.answered=true;
-
-    let word=decodeURIComponent(encodedWord);
-    let correct=word===game.current.word;
-
-    recordAnswer(correct);
-
-    let buttons=document.querySelectorAll("#gameContent .answer-btn");
-
-    buttons.forEach(btn=>{
-        if(correct && btn.textContent.trim()===game.current.definition) {
-            btn.classList.add("correct");
-        }
-        btn.disabled=true;
-    });
-
-    showFeedback(correct?"🎯 Excellent detective work! +10 XP":"The correct definition was: "+game.current.definition,correct);
-
-    finishAnswer();
-}
-
-
-// ============================================
-// SHARED GAME CONTROLS
-// ============================================
-
-function finishAnswer() {
-    if(!game || !game.active)return;
-
-    game.round++;
-    updateGameHeader();
-
-    if(game.type==="truefalse" && game.round>=10) {
-        finishGame();
-        showGameEnd("🏆 You completed all 10 rounds!");
-        return;
-    }
-
-    if(game.type==="dash" || game.type==="detective") {
-        delayTimer=setTimeout(()=>{
-            if(game && game.active)nextQuestion();
-        },750);
-    } else {
-        let controls=document.querySelector(".game-controls");
-
-        if(controls) {
-            controls.insertAdjacentHTML("beforeend",
-                '<button class="btn btn-cyan" onclick="nextQuestion()">Next Question →</button>'
-            );
-        }
-    }
-}
-
-function skipQuestion() {
-    if(!game || !game.active)return;
-
-    game.streak=0;
-    game.round++;
     save();
-    nextQuestion();
+
+    setTimeout(()=>{
+        if(fillState.active)nextFill();
+    },1400);
 }
 
-function startClock() {
-    timer=setInterval(()=>{
-        if(!game || !game.active)return;
+// =====================================
+// GAME 2: VOCABULARY DASH
+// =====================================
 
-        game.time--;
+let dashState={
+    score:0,
+    streak:0,
+    time:60,
+    current:null,
+    active:false,
+    timer:null,
+    answered:false
+};
 
-        if(game.time<=0) {
-            game.time=0;
-            updateClockDisplay();
-            finishGame();
-            showGameEnd("⏰ Time is up! Great effort. Your final score: "+game.score+" XP.");
-        } else {
-            updateClockDisplay();
-        }
+function startDash() {
+    if(!requireWords(2))return;
+
+    clearInterval(dashState.timer);
+
+    dashState={
+        score:0,streak:0,time:60,current:null,
+        active:true,timer:null,answered:false
+    };
+
+    document.getElementById("dashScore").textContent=0;
+    document.getElementById("dashStreak").textContent=0;
+    document.getElementById("dashTime").textContent=60;
+    document.getElementById("dashProgress").style.width="100%";
+    document.getElementById("dashFeedback").textContent="";
+    document.getElementById("dashStart").textContent="Restart Dash";
+
+    navigate("dash");
+    nextDash();
+
+    dashState.timer=setInterval(()=>{
+        dashState.time--;
+
+        document.getElementById("dashTime").textContent=dashState.time;
+        document.getElementById("dashProgress").style.width=
+            (dashState.time/60*100)+"%";
+
+        if(dashState.time<=0)endDash();
     },1000);
 }
 
-function updateClockDisplay() {
-    let a=document.getElementById("questionTime");
-    let b=document.getElementById("detectiveTime");
-    let p=document.getElementById("dashProgress");
-    let q=document.getElementById("detectiveProgress");
+function nextDash() {
+    if(!dashState.active)return;
 
-    if(a)a.textContent=game.time;
-    if(b)b.textContent=game.time;
-    if(p)p.style.width=(game.time/60*100)+"%";
-    if(q)q.style.width=(game.time/45*100)+"%";
-}
+    const list=currentWords();
+    dashState.current=list[Math.floor(Math.random()*list.length)];
+    dashState.answered=false;
 
-function finishGame() {
-    if(!game)return;
+    let options=[dashState.current];
 
-    game.active=false;
-    stopTimers();
-    save();
-}
+    while(options.length<Math.min(4,list.length)) {
+        const candidate=list[Math.floor(Math.random()*list.length)];
 
-function showGameEnd(message) {
-    if(!game)return;
-
-    let content=document.getElementById("gameContent");
-
-    content.innerHTML=`
-        <div class="question">
-            <div style="font-size:45px">🏆</div>
-            <h2>Challenge Complete!</h2>
-            <p>${escapeHTML(message)}</p>
-            <h2 style="color:var(--cyan)">${game.score} XP</h2>
-        </div>
-        <div class="game-controls">
-            <button class="btn btn-cyan" onclick="startGame('${game.type}')">Play Again</button>
-            <button class="btn btn-gray" onclick="leaveGame()">Back to Games</button>
-        </div>
-    `;
-
-    updateGameHeader();
-}
-
-
-// ============================================
-// STATISTICS
-// ============================================
-
-function renderStats() {
-    updateUI();
-
-    let level=levelInfo();
-
-    let names=[
-        "Beginner",
-        "Word Explorer",
-        "Vocabulary Apprentice",
-        "Word Champion",
-        "Vocabulary Expert",
-        "Master Linguist",
-        "Vocabulary Legend"
-    ];
-
-    let name=names[Math.min(level.level-1,names.length-1)];
-
-    document.getElementById("levelName").textContent=
-        "Level "+level.level+": "+name;
-
-    document.getElementById("levelDescription").textContent=
-        "Keep practicing to reach your next level!";
-
-    document.getElementById("levelProgress").style.width=
-        level.current+"%";
-
-    document.getElementById("levelXP").textContent=
-        level.current+" / 100 XP toward your next level.";
-
-    let history=document.getElementById("historyContainer");
-
-    if(!data.history.length) {
-        history.innerHTML='<div class="empty">No games played yet. Start your first challenge!</div>';
-    } else {
-        history.innerHTML=data.history.map(item=>`
-            <div class="word-row">
-                <strong>🎮 ${escapeHTML(item.type)}</strong>
-                <span class="muted small">${escapeHTML(item.date)}</span>
-            </div>
-        `).join("");
+        if(!options.some(w=>w.word===candidate.word))options.push(candidate);
     }
+
+    options=shuffle(options);
+
+    document.getElementById("dashQuestion").textContent=
+        "What does \""+dashState.current.word+"\" mean?";
+
+    const container=document.getElementById("dashAnswers");
+    container.innerHTML="";
+
+    options.forEach(option=>{
+        const btn=document.createElement("button");
+        btn.className="answer-btn";
+        btn.textContent=option.definition;
+
+        btn.onclick=()=>answerDash(option,btn);
+
+        container.appendChild(btn);
+    });
 }
 
+function answerDash(option,button) {
+    if(!dashState.active || dashState.answered)return;
 
-// ============================================
+    dashState.answered=true;
+
+    const buttons=document.querySelectorAll("#dashAnswers button");
+
+    if(option.word===dashState.current.word) {
+        dashState.score+=10;
+        dashState.streak++;
+        data.correct++;
+
+        award(10+(dashState.streak%3===0?5:0));
+
+        button.classList.add("correct");
+        document.getElementById("dashFeedback").textContent=
+            "⚡ Correct! +"+(dashState.streak%3===0?15:10)+" XP!";
+    } else {
+        dashState.streak=0;
+        button.classList.add("wrong");
+
+        document.getElementById("dashFeedback").textContent=
+            "❌ Incorrect! Keep going!";
+    }
+
+    data.bestStreak=Math.max(data.bestStreak,dashState.streak);
+
+    document.getElementById("dashScore").textContent=dashState.score;
+    document.getElementById("dashStreak").textContent=dashState.streak;
+
+    buttons.forEach(b=>b.disabled=true);
+
+    save();
+
+    setTimeout(()=>{
+        if(dashState.active)nextDash();
+    },350);
+}
+
+function endDash() {
+    clearInterval(dashState.timer);
+    dashState.active=false;
+
+    finishGame();
+
+    document.getElementById("dashQuestion").textContent=
+        "🏁 Time's up! Your score: "+dashState.score;
+
+    document.getElementById("dashAnswers").innerHTML="";
+    document.getElementById("dashFeedback").textContent=
+        "Great work! Try again to beat your score.";
+
+    document.getElementById("dashStart").textContent="Play Again";
+}
+
+// =====================================
+// GAME 3: ODD ONE OUT
+// =====================================
+
+let oddState={score:0,round:0,active:false,answered:false};
+
+function startOdd() {
+    if(!requireWords(4))return;
+
+    oddState={score:0,round:0,active:true,answered:false};
+
+    document.getElementById("oddScore").textContent=0;
+    document.getElementById("oddRound").textContent=0;
+    document.getElementById("oddFeedback").textContent="";
+
+    navigate("odd");
+    nextOdd();
+}
+
+function nextOdd() {
+    if(!oddState.active)return;
+
+    const selected=randomWords(4);
+
+    // Find a different definition for the incorrect pair.
+    const pairs=selected.map((item,index)=>({
+        word:item.word,
+        definition:item.definition,
+        wrong:false
+    }));
+
+    const badIndex=Math.floor(Math.random()*4);
+    const otherIndices=[0,1,2,3].filter(i=>i!==badIndex);
+
+    let replacement=otherIndices.find(i=>
+        selected[i].definition.toLowerCase()!==selected[badIndex].definition.toLowerCase()
+    );
+
+    if(replacement===undefined) {
+        document.getElementById("oddQuestion").textContent=
+            "Add words with different definitions to create a challenge!";
+        document.getElementById("oddAnswers").innerHTML="";
+        return;
+    }
+
+    pairs[badIndex].definition=selected[replacement].definition;
+    pairs[badIndex].wrong=true;
+
+    const shuffled=shuffle(pairs);
+    oddState.correctIndex=shuffled.findIndex(p=>p.wrong);
+    oddState.answered=false;
+
+    document.getElementById("oddQuestion").textContent=
+        "Which word-definition pair DOES NOT match?";
+
+    document.getElementById("oddFeedback").textContent="";
+
+    const container=document.getElementById("oddAnswers");
+    container.innerHTML="";
+
+    shuffled.forEach((pair,index)=>{
+        const btn=document.createElement("button");
+        btn.className="answer-btn";
+        btn.textContent=pair.word+"\n\n"+pair.definition;
+        btn.style.whiteSpace="pre-line";
+
+        btn.onclick=()=>answerOdd(index,btn,pair);
+
+        container.appendChild(btn);
+    });
+}
+
+function answerOdd(index,button,pair) {
+    if(!oddState.active || oddState.answered)return;
+
+    oddState.answered=true;
+    oddState.round++;
+
+    const buttons=document.querySelectorAll("#oddAnswers button");
+
+    if(index===oddState.correctIndex) {
+        oddState.score+=10;
+        data.correct++;
+        award(10);
+
+        button.classList.add("correct");
+
+        document.getElementById("oddFeedback").textContent=
+            "🧠 Brilliant! You found the mismatch! +10 XP";
+    } else {
+        button.classList.add("wrong");
+
+        document.getElementById("oddFeedback").textContent=
+            "The incorrect pair was: "+pair.word;
+    }
+
+    buttons.forEach(b=>b.disabled=true);
+
+    document.getElementById("oddScore").textContent=oddState.score;
+    document.getElementById("oddRound").textContent=oddState.round;
+
+    save();
+
+    setTimeout(()=>{
+        if(oddState.active)nextOdd();
+    },1600);
+}
+
+// =====================================
 // INITIALIZE
-// ============================================
+// =====================================
 
-renderGames();
-updateUI();
-renderLibrary();
+updateDashboard();
+renderLists();
 
 </script>
-
 </body>
 </html>
+
 
 
 
