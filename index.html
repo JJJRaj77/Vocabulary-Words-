@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -919,6 +918,10 @@ function navigate(page,button) {
 
 function shuffle(array) {
     return [...array].sort(()=>Math.random()-.5);
+}
+
+function randomWords(count) {
+    return shuffle(currentWords()).slice(0,count);
 }
 
 // =====================================
